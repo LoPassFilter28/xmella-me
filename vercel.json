@@ -15,6 +15,11 @@
       "headers": { "Location": "/ozama/" }
     },
     {
+      "src": "/1888",
+      "status": 308,
+      "headers": { "Location": "/1888/" }
+    },
+    {
       "src": "/us-dr-newspaper-timeline",
       "status": 308,
       "headers": { "Location": "/us-dr/" }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-DO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5,3 L27,3 L27,18 C27,25 16,30 16,30 C16,30 5,25 5,18 Z' fill='%230d2240' stroke='%23d6aa5a' stroke-width='2.5'/%3E%3Cpolygon points='6,19 26,5 26,13 6,27' fill='%23d6aa5a'/%3E%3C/svg%3E"
+    />
+    <title>Brugal 1888 · Colmado La Esquina — Experiencia 3D</title>
+    <script type="module" crossorigin src="./assets/index-CZJ2JWiM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-uRPmDcqh.css">
+  </head>
+  <body>
+    <div id="canvas-root" aria-label="Escena 3D de Brugal 1888 en mostrador de colmado dominicano"></div>
+
+    <!-- Top-Left Brugal Heritage Masthead -->
+    <header class="masthead" aria-label="Identidad Brugal 1888">
+      <div id="brugal-wordmark-slot"></div>
+      <div class="masthead-meta">
+        <span class="badge-1888">1888 · GRAN RESERVA</span>
+        <span class="colmado-loc">Colmado La Esquina · R.D.</span>
+      </div>
+    </header>
+
+    <!-- Top-Right Compact Lookdev & Utility Pills -->
+    <aside class="utility-bar" aria-label="Vistas y herramientas de inspección">
+      <div class="cam-pills" role="group" aria-label="Ángulos de cámara">
+        <button class="util-btn active" data-cam="hero" title="Vista principal del mostrador">Mostrador</button>
+        <button class="util-btn" data-cam="closeup" title="Acercamiento óptico del vaso">Vaso</button>
+        <button class="util-btn" data-cam="backlit" title="Contraluz de puerta para ver transmisión">Contraluz</button>
+        <button class="util-btn" data-cam="rear" title="Rotación trasera 180° de la botella">180°</button>
+      </div>
+      <button class="util-btn icon-pill" id="btn-calibrate" title="Esferas cromo / gris 18% y carta de color">
+        Calibración
+      </button>
+      <button class="util-btn icon-pill" id="btn-audio" title="Activar o silenciar sonido">
+        Sonido: Sí
+      </button>
+      <button class="util-btn icon-pill" id="btn-telemetry" title="Mostrar telemetría WebGL">
+        Stats
+      </button>
+    </aside>
+
+    <!-- Optional WebGL Telemetry Overlay -->
+    <div id="telemetry-panel" class="telemetry-panel hidden" aria-live="polite"></div>
+
+    <!-- Bottom-Center Dominican Colmado Mixing Dock -->
+    <section class="colmado-dock" aria-label="Mezclador de tragos Brugal 1888">
+      <div class="drink-readout">
+        <div class="drink-title-row">
+          <span id="drink-name" class="drink-name">A LA ROCA</span>
+          <span id="drink-ratio" class="drink-ratio">60 ml Brugal 1888 · Hielo</span>
+        </div>
+        <p id="drink-note" class="drink-note">
+          Doble añejamiento en roble y jerez oloroso servido frío sobre hielo de colmado.
+        </p>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Elegir servicio">
+        <button class="preset-btn" data-preset="puro">
+          <span class="preset-label">Puro</span>
+          <span class="preset-sub">Seco · 60 ml</span>
+        </button>
+        <button class="preset-btn active" data-preset="a-la-roca">
+          <span class="preset-label">A la roca</span>
+          <span class="preset-sub">Con hielo</span>
+        </button>
+        <button class="preset-btn" data-preset="coca-cola">
+          <span class="preset-label">Con Coca-Cola</span>
+          <span class="preset-sub">Cuba Libre</span>
+        </button>
+        <button class="preset-btn" data-preset="sprite">
+          <span class="preset-label">Con Sprite</span>
+          <span class="preset-sub">Santo Libre</span>
+        </button>
+      </div>
+
+      <div class="action-row" role="group" aria-label="Ajustar trago">
+        <button class="action-btn primary" id="btn-chin-mas">+ Un chin más</button>
+        <button class="action-btn toggle active" id="btn-ice">Hielo</button>
+        <button class="action-btn toggle" id="btn-lime">Con limón</button>
+        <button class="action-btn" id="btn-swirl">Menear</button>
+        <button class="action-btn subtle" id="btn-clear">Limpiar vaso</button>
+        <span class="bottle-meter" id="bottle-meter" title="Nivel restante en la botella Brugal 1888">
+          Botella: <strong>92%</strong>
+        </span>
+      </div>
+    </section>
+
+  </body>
+</html>
