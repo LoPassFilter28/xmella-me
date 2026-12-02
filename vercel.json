@@ -20,6 +20,16 @@
       "headers": { "Location": "/1888/" }
     },
     {
+      "src": "/books",
+      "status": 308,
+      "headers": { "Location": "/books/" }
+    },
+    {
+      "src": "/math",
+      "status": 308,
+      "headers": { "Location": "/math/" }
+    },
+    {
       "src": "/us-dr-newspaper-timeline",
       "status": 308,
       "headers": { "Location": "/us-dr/" }

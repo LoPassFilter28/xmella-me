@@ -25,3 +25,57 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}a:f
 /* Phones: lead directly with the links; retain the sculpture on larger screens. */
 @media(max-width:767px){.sculpture{display:none}}
 .sculpture picture{display:contents}
+
+/* Hyper-minimalist right-side hairline SVG watermarks for cards without embedded images */
+.card{overflow:hidden}
+.card-mark{position:absolute;inset:0 0 0 42%;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;pointer-events:none;color:var(--ink);opacity:.17;z-index:0;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 36%);mask-image:linear-gradient(to right,transparent 0%,#000 36%);transition:transform .55s var(--ease),opacity .4s var(--ease)}
+.card-mark svg{width:94px;height:94px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover) and (pointer:fine){.card:hover .card-mark{opacity:.27;transform:scale(1.04) translateX(-2px)}}
+@media(prefers-reduced-motion:reduce){.card:hover .card-mark{transform:none}}
+
+/* Subpage header & /books/ gallery layout */
+.page-header{justify-content:space-between;gap:16px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;letter-spacing:-.2px;color:#5a574f;padding:8px 12px;margin-right:-12px;border-radius:6px;transition:color .25s var(--ease),background-color .25s var(--ease)}
+.back-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+@media(hover:hover) and (pointer:fine){.back-link:hover{color:var(--ink);background:#f6f3e866}.back-link:hover svg{transform:translateX(-2px)}}
+.collection-col{display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;position:relative;z-index:1}
+.collection-head{padding:0 2px}
+.collection-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#736f65}
+.collection-title{font-family:Cormorant,Georgia,serif;font-size:46px;font-weight:500;line-height:1;letter-spacing:-.8px;margin:0;color:var(--ink)}
+.collection-sub{margin:10px 0 0;font-size:14px;line-height:1.45;color:#625f57;max-width:44ch}
+.cards.books-list{grid-template-columns:1fr;padding:4px 0}
+.cards.books-list .card{min-height:134px;padding:28px 116px 28px 28px}
+.card-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:6px}
+.card-meta{font-size:12px;letter-spacing:.04em;color:#6e6a60;font-weight:600}
+
+/* Mobile optimizations across landing page and /books/ */
+@media(max-width:767px){
+  .gallery{padding:0 24px}
+  header{height:76px}
+  main{padding-top:4px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+  .collection-title{font-size:38px}
+  .cards.books-list .card{min-height:118px;padding:24px 96px 24px 22px}
+}
+@media(max-width:500px){
+  .gallery{padding:0 18px}
+  header{height:70px}
+  .card{min-height:106px;padding:20px 16px;touch-action:manipulation}
+  .card:active{transform:scale(.985) translateY(1px)}
+  .card.has-mark h2 br{display:block}
+  .card-mark{inset:0 0 0 48%;padding-right:10px;opacity:.15;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 54%);mask-image:linear-gradient(to right,transparent 0%,#000 54%)}
+  .card-mark svg{width:70px;height:70px}
+  .cards.books-list .card{min-height:112px;padding:22px 88px 22px 20px}
+  .cards.books-list .card-mark{inset:0 0 0 56%;padding-right:14px}
+  .cards.books-list .card-mark svg{width:74px;height:74px}
+  .cards.books-list .card h2{font-size:24px;line-height:1.12}
+  .collection-title{font-size:34px}
+  .collection-sub{font-size:13px}
+}
+@media(max-width:380px){
+  .gallery{padding:0 14px}
+  .cards{gap:10px}
+  .card{min-height:98px;padding:18px 14px}
+  .card h2{font-size:20px}
+  .featured h2{font-size:30px}
+  .card-mark svg{width:62px;height:62px}
+}
