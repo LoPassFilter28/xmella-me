@@ -25,6 +25,11 @@
       "headers": { "Location": "/books/" }
     },
     {
+      "src": "/living-library",
+      "status": 308,
+      "headers": { "Location": "/living-library/" }
+    },
+    {
       "src": "/math",
       "status": 308,
       "headers": { "Location": "/math/" }

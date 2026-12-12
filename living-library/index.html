@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020811">
+  <meta name="description" content="Living Library by XMELLA. A real-time, interactive journey through Spooks, PiK0 Remix.">
+  <meta property="og:title" content="Living Library · XMELLA">
+  <meta property="og:description" content="Spooks · PiK0 Remix. A musical world drawn live in your browser.">
+  <meta property="og:type" content="website">
+  <title>Living Library · XMELLA</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/energy.js"></script>
+  <script defer src="./assets/score.js"></script>
+  <script defer src="./assets/shaders.js"></script>
+  <script defer src="./assets/engine.js"></script>
+  <script defer src="./assets/ink.js"></script>
+  <link rel="stylesheet" href="./assets/studio.css">
+  <script defer src="./assets/player.js"></script>
+  <script defer src="./assets/constellations.js"></script>
+  <script defer src="./assets/studio.js"></script>
+</head>
+<body class="cover">
+<main id="stage" aria-label="Living Library audiovisual experience">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.5-.85l13.1 8.2a1 1 0 0 1 0 1.7l-13.1 8.2A1 1 0 0 1 6 20.2z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zM15.7 8.4a5.3 5.3 0 0 1 0 7.2M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zM16.5 9.5l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3M11 4l-8 8 8 8"/></symbol>
+    <symbol id="i-quality" viewBox="0 0 24 24"><path d="M2 7h4m4 0h12M2 17h12m4 0h4"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h13l-3-3m3 3-3 3M20 12v3a3 3 0 0 1-3 3H4l3-3m-3 3 3 3"/></symbol>
+  </svg>
+  <header>
+    <div id="brand"><img alt="" width="46" height="46" src="./assets/mark.svg"><span>XMELLA</span></div>
+    <button class="circle tools performance" id="home" aria-label="Back to cover" title="Back to cover"><svg><use href="#i-back"/></svg></button>
+    <div id="modes" class="tools">
+      <button class="circle performance" id="tune" aria-label="Rendering quality" title="Rendering quality" aria-expanded="false" aria-controls="choices"><svg><use href="#i-quality"/></svg></button>
+      <button class="circle" id="sound" aria-label="Mute" title="Mute (M)"><svg><use href="#i-volume"/></svg></button>
+      <button class="circle" id="full" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#i-expand"/></svg></button>
+      <fieldset id="choices" hidden>
+        <legend>Rendering</legend>
+        <label><input type="radio" value="auto" name="quality" checked>Automatic</label>
+        <label><input type="radio" value="2" name="quality">High</label>
+        <label><input type="radio" value="0" name="quality">Economy</label>
+        <label><input type="radio" value="ink" name="quality">Canvas 2D</label>
+      </fieldset>
+    </div>
+  </header>
+  <div id="intro">
+    <div class="topline"><span>Spooks</span><i></i><span class="credit">PiK0 Remix</span></div>
+    <h1>Living<br><em>Library</em></h1>
+    <button id="enter" aria-label="Play Living Library">
+      <span class="disc"><svg><use href="#i-play"/></svg></span>
+      <span id="invitation">Play</span><span class="rule"></span><time datetime="PT1M50S">01:50</time>
+    </button>
+    <div><a id="launch" href="#live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg>Live visualizer<span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div id="transport" class="tools performance">
+    <button id="pause" aria-label="Pause" title="Pause (Space)"><svg><use href="#i-pause"/></svg></button>
+    <time id="clock">00:00</time>
+    <div id="scrub">
+      <div id="hairline"><div id="progress"></div></div>
+      <input type="range" id="seek" aria-label="Playback position" min="0" max="110" value="0" step=".1">
+    </div>
+    <time datetime="PT1M50S">01:50</time>
+    <button id="loop" aria-label="Repeat" aria-pressed="false" title="Repeat (L)"><svg><use href="#i-repeat"/></svg></button>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>Turn on JavaScript to play Living Library.</noscript>
+  <audio id="audio" src="./assets/spooks.mp3" preload="auto"></audio>
+</main>
+<dialog id="studio" aria-label="Live visualizer">
+  <canvas id="aether" aria-hidden="true"></canvas>
+  <div class="studio-head studio-ui">
+    <button id="exitStudio" aria-label="Return to Living Library"><svg><use href="#i-back"/></svg>Living Library</button>
+    <button id="studioFull" class="circle" aria-label="Fullscreen"><svg><use href="#i-expand"/></svg></button>
+  </div>
+  <div id="sources" class="studio-ui">
+    <div class="caption">Live visualizer</div>
+    <h2>Play <em>your sound</em></h2>
+    <div class="source-row">
+      <button id="pick"><svg viewBox="0 0 24 24"><path d="M9 16V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>Open audio file</button>
+      <input id="localTrack" hidden type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus">
+      <button id="share"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M6 11h2l2-4 3 8 2-4h3"/></svg>Share audio</button>
+    </div>
+    <button id="example"><svg><use href="#i-play"/></svg>Try Spooks · PiK0 Remix</button>
+    <p id="hint">Audio stays on this device. To share sound, select another tab or screen and enable audio. Video is discarded immediately.</p>
+  </div>
+  <div id="listening" class="studio-ui" hidden>
+    <div class="readout"><button id="playLocal" class="circle" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><span id="now"></span><time id="liveTime"></time>
+      <button id="stopInput">Change audio</button></div>
+    <input type="range" id="liveSeek" min="0" max="1" value="0" step="0.01" aria-label="Track position">
+  </div>
+  <div class="scene-select studio-ui">
+    <button id="prev" aria-label="Previous visual"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="sceneName" aria-live="polite"></span>
+    <button id="next" aria-label="Next visual"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="feedback" role="status"></div>
+  <audio id="ownAudio" preload="metadata"></audio>
+</dialog>
+</body>
+</html>
