@@ -1,3 +1,4 @@
+import { fieldNames, families } from "./collection.mjs"
 import {
   items,
   find,
@@ -40,6 +41,16 @@ const settings = {
     hue: num(0, 360),
     speed: num(0, 2),
     fold: num(0, 2),
+    backdrop: choice(fieldNames),
+    intensity: num(0, 100),
+    bpm: { ...num(60, 155), multipleOf: 1, description: "Prism Flow tempo, whole beats per minute" },
+    voice: { ...num(0, 2), multipleOf: 1, description: "Prism Flow voice 0 glass, 1 pad, 2 pluck" },
+    pattern: {
+      ...num(0, 55555555),
+      multipleOf: 1,
+      description:
+        "Eight digits from 0 through 5. 0 is a rest, 1 to 5 are C D E G A. Leading rests may be omitted.",
+    },
     lite: { type: "boolean" },
     size: num(24, 120),
     tracking: num(-6, 12),
@@ -58,7 +69,7 @@ const board = {
   goal: string(1800),
   framework: string(90),
   language,
-  selected_ids: { type: "array", items: id, maxItems: 70 },
+  selected_ids: { type: "array", items: id, maxItems: items.length },
   notes: { type: "object", additionalProperties: string(600) },
   settings: { type: "object", additionalProperties: settings },
 }
@@ -66,6 +77,7 @@ export const tools = [
   tool("browse", "List Divino designs and components. Filters are optional and results retain catalog order.", {
     query: string(150),
     category: choice(Object.keys(categories)),
+    group: choice(Object.keys(families)),
     goal: choice(goals.map((s) => tr(s))),
     style: choice(vibes.map((s) => tr(s))),
     language,
@@ -96,7 +108,7 @@ export const tools = [
     ["selected_ids"],
   ),
 ]
-export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.0.0" }
+export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.1.0" }
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"]
 const valid = (v, s) => {
   if (!s) return false
@@ -112,7 +124,14 @@ const valid = (v, s) => {
       )
     )
   if (s.type === "array") return Array.isArray(v) && v.length <= s.maxItems && v.every((x) => valid(x, s.items))
-  if (s.type === "number") return Number.isFinite(v) && v >= s.minimum && v <= s.maximum
+  if (s.type === "number")
+    return (
+      Number.isFinite(v) &&
+      v >= s.minimum &&
+      v <= s.maximum &&
+      (!s.multipleOf || Number.isInteger(v)) &&
+      (s.maximum !== 55555555 || /^[0-5]{1,8}$/.test(String(v)))
+    )
   if (s.type === "string")
     return (
       typeof v === "string" &&
@@ -130,12 +149,14 @@ export function run(name, a) {
     category: s.category,
     kind: t(s.kind),
     cost: s.cost,
+    group: s.group,
     ...(s.category === "system" ? { goal: t(goals[s.goal]), style: t(vibes[s.vibe]) } : {}),
   })
   if (name === "browse")
     return items
       .filter(
         (s) =>
+          (!a.group || s.group === a.group) &&
           (!a.category || a.category === s.category) &&
           (!a.goal || a.goal === tr(goals[s.goal])) &&
           (!a.style || a.style === tr(vibes[s.vibe])) &&
@@ -164,17 +185,17 @@ export function run(name, a) {
       preview_url: base + "#item/" + s.id,
       description: t(s.story || s.kind),
       related: s.related,
-      defaults: theme(s, {}),
+      defaults: { ...theme(s, {}), ...(s.key === "prism" ? { pattern: 15340232, bpm: 96, voice: 0 } : {}) },
       brand: s.brand,
       headline: t(s.title),
       action: t(s.cta),
-      sources: sources(s),
+      sources: sources(s, a.settings),
     }
   return {
     id: s.id,
     format: a.format || "html",
     source: a.format === "css" ? styleSheet(s, a.settings) : standalone(s, a.settings, lang),
-    sources: sources(s),
+    sources: sources(s, a.settings),
   }
 }
 export function dispatch(msg) {

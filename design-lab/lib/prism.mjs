@@ -13,6 +13,7 @@ export function prism(canvas, { speed = 1, fold = 1, hue = 0, pause = false, lit
     targetY = 0,
     x = 0,
     y = 0
+  let energy = 0
   const { cos, sin, PI } = Math
   const color = (s) => "#" + s
   const gradients = [
@@ -26,7 +27,8 @@ export function prism(canvas, { speed = 1, fold = 1, hue = 0, pause = false, lit
     c.setTransform(scale, 0, 0, scale, width * 0.65, height * 0.5)
     c.clearRect(-w, -h, 2 * w, 2 * h)
     const a = t + 0.5 * x,
-      b = 40 * y
+      b = 40 * y + 32 * energy
+    energy *= 0.88
     // A surface ruled between two offset splines. The front edge crosses the back twice.
     const sheet = (layer, start, end, point) => {
       const gradient = c.createLinearGradient(start, 0, end, 0)
@@ -39,7 +41,10 @@ export function prism(canvas, { speed = 1, fold = 1, hue = 0, pause = false, lit
         const k = 0.5 - 0.5 * cos(PI * u)
         const crest = Math.pow(0.5 + 0.5 * cos(u * PI * 4 + layer * 1.3 + sin(a) * 0.6), 8)
         const rib = i % 4 === 0 ? 1.65 : 0.62
-        c.globalAlpha = Math.min(0.98, (0.101 + 0.24 * crest + 0.095 * u) * rib * (layer === 0 ? 0.64 : 1))
+        c.globalAlpha = Math.min(
+          0.98,
+          (0.101 + energy * 0.12 + 0.24 * crest + 0.095 * u) * rib * (layer === 0 ? 0.64 : 1),
+        )
         c.lineWidth = i % 4 === 0 ? 1.04 : 0.74
         if (i === 0 || i === lines) {
           c.lineWidth = 1.35
@@ -125,18 +130,30 @@ export function prism(canvas, { speed = 1, fold = 1, hue = 0, pause = false, lit
   const ro = new ResizeObserver(resize)
   io.observe(canvas)
   ro.observe(canvas)
-  canvas.addEventListener("pointermove", move)
-  canvas.addEventListener("pointerleave", leave)
+  const target = canvas.closest(".d-hero") || canvas
+  target.addEventListener("pointermove", move)
+  target.addEventListener("pointerleave", leave)
   document.addEventListener("visibilitychange", refresh)
   motion.addEventListener("change", refresh)
   resize()
-  return () => {
+  const dispose = () => {
     cancelAnimationFrame(raf)
     io.disconnect()
     ro.disconnect()
-    canvas.removeEventListener("pointermove", move)
-    canvas.removeEventListener("pointerleave", leave)
+    target.removeEventListener("pointermove", move)
+    target.removeEventListener("pointerleave", leave)
     document.removeEventListener("visibilitychange", refresh)
     motion.removeEventListener("change", refresh)
   }
+  dispose.update = (patch) => {
+    if (Number.isFinite(patch.hue)) {
+      hue = patch.hue
+      canvas.style.filter = "hue-rotate(" + hue + "deg)"
+    }
+    if (Number.isFinite(patch.pulse)) energy = patch.pulse
+    if (Number.isFinite(patch.fold)) fold = patch.fold
+    if (Number.isFinite(patch.speed)) speed = patch.speed
+    if (!raf && onScreen) refresh()
+  }
+  return dispose
 }

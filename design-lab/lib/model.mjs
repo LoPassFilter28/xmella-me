@@ -1,3 +1,5 @@
+import { additions, familyFor, fieldNames, families, skyMap } from "./collection.mjs"
+import { references } from "./references.mjs"
 import { systems, goals, vibes, typefaces, photos, tr, categories } from "./catalog.mjs"
 import { fontFiles, sweets } from "./assets.mjs"
 export { systems, goals, vibes, typefaces, tr, categories, sweets }
@@ -29,18 +31,19 @@ const rows = [
   ["form", "Join In|Suscripción", "ui", "Email validation|Validación de correo"],
   ["toast", "Undo|Deshacer", "ui", "Reversible action|Acción reversible"],
 ]
-export const pieces = rows.map(([key, name, category, kind], i) => ({
+export const pieces = [...rows, ...additions].map(([key, name, category, kind], i) => ({
   id: "piece:" + key,
   key,
   name,
   category,
   kind,
-  cost: key === "ribbons" ? "high" : "low",
+  group: familyFor(key),
+  cost: key === "ribbons" || fieldNames.includes(key) ? "high" : "low",
   related: systems
     .filter((s) => s.related.includes("piece:" + key))
     .map((s) => s.id)
     .slice(0, 3),
-  photo: { compare: "house", stack: "lake", reveal: "dune" }[key] || "",
+  photo: { pin: "headphones", compare: "house", stack: "lake", reveal: "dune" }[key] || "",
 }))
 export const fontName = (k) => typefaces[k].replace(" Variable", "")
 export const types = Object.keys(typefaces).map((k) => ({
@@ -71,6 +74,8 @@ export const localized = (item, l) =>
     item.sub,
     item.font,
     item.key,
+    families[item.group]?.[0],
+    item.id === "piece:form" ? "" : references[item.key]?.name,
   ]
     .map((s) => tr(s, l))
     .join(" ")
@@ -89,6 +94,7 @@ export function tune(v = {}) {
   for (const k of ["bg", "ink", "accent"]) if (/^#[\da-fA-F]{6}$/.test(txt(v[k]))) out[k] = v[k]
   for (const [k, max] of Object.entries({
     hue: 360,
+    intensity: 100,
     speed: 2,
     fold: 2,
     radius: 56,
@@ -103,6 +109,10 @@ export function tune(v = {}) {
       )
   if (Object.hasOwn(typefaces, txt(v.font)) && typeof v.font === "string") out.font = v.font
   if (["stellar", "magnet"].includes(v.action)) out.action = v.action
+  if (Number.isInteger(v.pattern) && /^[0-5]{1,8}$/.test(String(v.pattern))) out.pattern = v.pattern
+  if (Number.isInteger(v.bpm) && v.bpm >= 60 && v.bpm <= 155) out.bpm = v.bpm
+  if ([0, 1, 2].includes(v.voice)) out.voice = v.voice
+  if (fieldNames.includes(v.backdrop)) out.backdrop = v.backdrop
   if (typeof v.echo === "boolean") out.echo = v.echo
   if (typeof v.lite === "boolean") out.lite = v.lite
   return out
@@ -117,6 +127,7 @@ export function theme(s, settings) {
     radius: s.radius ?? 18,
     font: s.font || "Outfit",
     hue: 0,
+    intensity: 64,
     fold: 1,
     speed: 1,
     size: 78,
@@ -153,13 +164,17 @@ export const images = (s) =>
     mirage: ["dune", "lake", "forest"],
     stack: ["lake", "forest", "surf"],
   })[s.key] || (s.photo ? [s.photo] : [])
-export const sources = (s) =>
+export const sources = (s, o = {}) =>
   [
     ...images(s).map((k) => ({
       name: "Unsplash · " + photos[k],
       url: "https://images.unsplash.com/photo-" + photos[k],
     })),
-    ...new Set([s.font || "Outfit", "Outfit"]),
+    ...(references[s.key] && s.id !== "piece:form" ? [references[s.key]] : []),
+    ...(s.category === "system" && (fieldNames.includes(o?.backdrop) || skyMap[s.key])
+      ? [references[fieldNames.includes(o?.backdrop) ? o.backdrop : skyMap[s.key]]]
+      : []),
+    ...new Set([theme(s, o).font, "Outfit"]),
   ].map((v) =>
     typeof v === "string"
       ? { name: fontName(v), url: "https://fonts.google.com/specimen/" + fontName(v).replaceAll(" ", "+") }
@@ -227,7 +242,7 @@ export function brief(b, l = "en") {
         "#item/" +
         id +
         "\n" +
-        sources(s)
+        sources(s, b.settings[s.id])
           .map((v) => v.url)
           .join("\n")
       )

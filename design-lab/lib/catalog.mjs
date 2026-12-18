@@ -1,3 +1,4 @@
+import { pairing } from "./collection.mjs"
 // Each row is a project type, each column a visual register. Recommendations never constrain a board.
 export const goals = [
   "Product|Producto",
@@ -83,7 +84,6 @@ const rows = [
     "Compare monthly revenue, operating costs and cash on hand in a single workspace.|Compara ingresos, gastos y saldo disponible en un solo espacio.",
     "Overview|Resumen",
     "Revenue,Expenses,Net balance|Ingresos,Gastos,Saldo neto",
-    "chart,segments,copy",
   ],
   [
     "prism",
@@ -96,10 +96,9 @@ const rows = [
     "Prism",
     "Sound in color.|Sonido en color.",
     "Open the mixer|Abrir el mezclador",
-    "Turn a single tone into a living spectrum. Shape the light, set the tempo and find your sound.|Convierte un tono en un espectro vivo. Da forma a la luz, elige el ritmo y encuentra tu sonido.",
+    "Paint a melody in light. Set the pulse, play the ribbons and take the sound with you.|Dibuja una melodía de luz. Marca el pulso, toca las cintas y llévate el sonido.",
     "The light studio|Estudio de luz",
     "Spectrum,Tempo,Resonance|Espectro,Ritmo,Resonancia",
-    "ribbons,stellar,orbital",
   ],
   [
     "signal",
@@ -115,7 +114,6 @@ const rows = [
     "Inspect events as they happen and replay the moments that matter.|Examina eventos al instante y reproduce los momentos que importan.",
     "Event stream|Flujo de eventos",
     "Connect,Listen,Replay|Conectar,Escuchar,Repetir",
-    "decoder,copy,steps",
   ],
   [
     "orbit",
@@ -131,7 +129,6 @@ const rows = [
     "A pocket universe of playful shapes. Spin a new combination with every click.|Un universo de formas en miniatura. Crea una combinación con cada clic.",
     "Choose a planet|Elige un planeta",
     "Iris,Luna,Io",
-    "candy,orbital,magnet",
   ],
   [
     "form",
@@ -147,7 +144,6 @@ const rows = [
     "A sculpted seat, a slim silhouette and a little more space around the table.|Un asiento esculpido, un perfil fino y un poco más de espacio en la mesa.",
     "Finish|Acabado",
     "Oak,Walnut,Ash|Roble,Nogal,Fresno",
-    "quantity,faq,compare",
   ],
   [
     "flora",
@@ -163,7 +159,6 @@ const rows = [
     "A small collection of easy companions for sunny shelves and shaded corners.|Una colección de plantas para estantes soleados y rincones con sombra.",
     "Indoor collection|Colección de interior",
     "Petite,Classic,Grand|Pequeña,Clásica,Grande",
-    "quantity,choice,like",
   ],
   [
     "sprint",
@@ -179,7 +174,6 @@ const rows = [
     "Lightweight construction for city miles. One color, one small run.|Diseño ligero para recorrer la ciudad. Un color, una edición limitada.",
     "EU sizing|Tallas europeas",
     "38,40,42,44",
-    "quantity,magnet,echo",
   ],
   [
     "hertz",
@@ -195,7 +189,6 @@ const rows = [
     "Closed-back listening for long nights in the studio.|Auriculares cerrados para noches largas en el estudio.",
     "Editions|Ediciones",
     "Solo,Duo,Studio|Solo,Dúo,Estudio",
-    "quantity,vinyl,dock",
   ],
   [
     "grid",
@@ -211,7 +204,6 @@ const rows = [
     "Architecture and interiors shaped around the way we live.|Arquitectura e interiores inspirados en nuestra forma de vivir.",
     "Project index|Índice de proyectos",
     "Casa Norte,Patio 02,Taller 03",
-    "compare,stack,segments",
   ],
   [
     "muse",
@@ -227,7 +219,6 @@ const rows = [
     "Portraits of artists between rehearsals, Madrid.|Retratos de artistas entre ensayos en Madrid.",
     "Selected frames|Fotografías",
     "Luz,Alma,Sombra",
-    "stack,like,reveal",
   ],
   [
     "offset",
@@ -243,7 +234,6 @@ const rows = [
     "Identity, motion and digital objects for independent culture.|Identidad, movimiento y objetos digitales para la cultura independiente.",
     "Recent projects|Proyectos recientes",
     "Mono Lab,Club 83,Objeto",
-    "echo,dock,magnet",
   ],
   [
     "mirage",
@@ -259,7 +249,6 @@ const rows = [
     "A photographic study of wind, texture and the passage of time.|Un estudio fotográfico del viento, la textura y el paso del tiempo.",
     "Chapters|Capítulos",
     "Trace,Drift,Afterglow|Huella,Deriva,Resplandor",
-    "reveal,stack,orbital",
   ],
   [
     "care",
@@ -275,7 +264,6 @@ const rows = [
     "Meet our team and choose a time for your first visit.|Conoce al equipo y elige la hora de tu primera visita.",
     "Appointments|Citas",
     "09:00,11:30,15:00",
-    "slots,steps,faq",
   ],
   [
     "cove",
@@ -291,7 +279,6 @@ const rows = [
     "Eight suites. A courtyard of palms. The sea just beyond the terrace.|Ocho suites. Un patio con palmeras. El mar frente a la terraza.",
     "Rooms|Habitaciones",
     "Patio,Terraza,Mar",
-    "slots,quantity,stack",
   ],
   [
     "tavola",
@@ -307,7 +294,6 @@ const rows = [
     "Small plates and fresh pasta made by hand in our open kitchen.|Platos para compartir y pasta hecha a mano en nuestra cocina abierta.",
     "Dinner service|Servicio de cena",
     "18:30,20:00,21:30",
-    "slots,choice,faq",
   ],
   [
     "sol",
@@ -323,7 +309,6 @@ const rows = [
     "A community studio for rhythm, strength and mindful movement.|Un estudio de ritmo, fuerza y movimiento consciente.",
     "This week|Esta semana",
     "Flow,Power,Reset|Fluidez,Fuerza,Calma",
-    "slots,pulse,steps",
   ],
   [
     "study",
@@ -339,7 +324,6 @@ const rows = [
     "Three short exercises to train your eye for structure, rhythm and color.|Tres ejercicios cortos para entrenar tu mirada para la estructura, el ritmo y el color.",
     "Lessons|Lecciones",
     "Hierarchy,Spacing,Contrast|Jerarquía,Espaciado,Contraste",
-    "steps,choice,segments",
   ],
   [
     "grove",
@@ -355,7 +339,6 @@ const rows = [
     "Restore a woodland corridor, one native tree at a time.|Recuperemos un corredor forestal con un árbol nativo a la vez.",
     "Pledge calculator|Calculadora de aportes",
     "5,10,25",
-    "quantity,chart,faq",
   ],
   [
     "commons",
@@ -371,7 +354,6 @@ const rows = [
     "A neighborhood calendar of workshops, coffee tastings and pop-ups.|Un calendario de talleres, catas de café y mercados del barrio.",
     "Next up|Próximos eventos",
     "Coffee lab,Printmaking,Book club|Cata de café,Grabado,Club de lectura",
-    "slots,like,stack",
   ],
   [
     "after",
@@ -387,7 +369,6 @@ const rows = [
     "Two nights of live sets across the warehouse district.|Dos noches de música en vivo en el distrito industrial.",
     "Set times|Horarios",
     "22:00 · Luna,23:15 · Brezo,01:00 · Nico",
-    "vinyl,choice,echo",
   ],
   [
     "codex",
@@ -403,7 +384,6 @@ const rows = [
     "Add a theme with CSS variables and reuse it in every component.|Crea un tema con variables CSS y úsalo en cada componente.",
     "Examples|Ejemplos",
     "Color,Type,Spacing|Color,Tipografía,Espaciado",
-    "copy,segments,faq",
   ],
   [
     "alpine",
@@ -419,7 +399,6 @@ const rows = [
     "Field notes from the lakes and footpaths of the Dolomites.|Apuntes de viaje entre lagos y senderos de los Dolomitas.",
     "The route|La ruta",
     "Trailhead,The pass,The lake|El sendero,El paso,El lago",
-    "reveal,stack,like",
   ],
   [
     "swell",
@@ -435,7 +414,6 @@ const rows = [
     "A sample beach report with swell height, wind and the morning tide.|Un informe de ejemplo con oleaje, viento y marea matinal.",
     "Hourly report|Informe por hora",
     "06:00,09:00,12:00",
-    "chart,segments,orbital",
   ],
   [
     "void",
@@ -451,11 +429,10 @@ const rows = [
     "An experimental journal of image, landscape and digital noise.|Una revista experimental de fotografía, paisaje y ruido digital.",
     "Issue 17|Número 17",
     "Frequency,Saturation,Silence|Frecuencia,Saturación,Silencio",
-    "decoder,pulse,echo",
   ],
 ]
 export const systems = rows.map(
-  ([id, name, kind, palette, font, radius, photo, brand, title, cta, story, sub, options, related], i) => ({
+  ([id, name, kind, palette, font, radius, photo, brand, title, cta, story, sub, options], i) => ({
     id: "system:" + id,
     key: id,
     category: "system",
@@ -473,7 +450,11 @@ export const systems = rows.map(
     options,
     goal: i >> 2,
     vibe: i % 4,
-    related: related.split(",").map((k) => "piece:" + k),
-    cost: id === "prism" ? "high" : id === "orbit" ? "medium" : "low",
+    related: pairing[id].split(" ").map((k) => "piece:" + k),
+    cost: ["prism", "after", "hertz", "grove", "signal"].includes(id)
+      ? "high"
+      : ["orbit", "alpine", "swell", "mirage", "offset", "cove"].includes(id)
+        ? "medium"
+        : "low",
   }),
 )

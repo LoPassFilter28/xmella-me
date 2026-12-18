@@ -1,3 +1,4 @@
+import { control } from "./controls.mjs"
 import { tr, esc, theme, sweets, tokens, typefaces } from "./model.mjs"
 import { bars } from "./templates.mjs"
 export function piece(s, o, lang, path, uid) {
@@ -100,6 +101,8 @@ export function piece(s, o, lang, path, uid) {
       case "toast":
         html = `<button>${t("Archive item|Archivar elemento")} ↓</button>`
         break
+      default:
+        html = control(k, t, path)
     }
   return `<div class="dp dp-${s.category === "type" ? "type" : k} ${d.lite || !d.speed ? "d-still" : ""}" lang="${lang}" style="${tokens(s, o)}" data-piece="${k}"><div class="d-inside">${html}</div></div>`
 }
@@ -108,7 +111,7 @@ export function bindPiece(root, prism, opts) {
     a = (en, es) => (root.lang === "es" ? es : en),
     q = (s) => root.querySelector(s),
     all = (s) => [...root.querySelectorAll(s)]
-  if (k === "ribbons") return prism(q("canvas"), opts)
+  if (k === "ribbons") return prism(q("canvas"), { ...opts, hue: 0 })
   const btn = q("button"),
     label = btn?.textContent,
     abort = new AbortController(),

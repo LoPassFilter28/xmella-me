@@ -1,3 +1,5 @@
+import { story, embellish, sky } from "./stories.mjs"
+import { scoreMarkup } from "./score.mjs"
 import { tr, esc, theme, images, tokens } from "./model.mjs"
 
 const chapters = {
@@ -50,208 +52,328 @@ export function template(s, o, lang, path, mini) {
     codex: `<pre class="d-code">:root {\n  --accent: #284bb7;\n}\n\n<span>h1 { color: var(--accent) }</span></pre>`,
     prism: '<canvas class="d-light"></canvas><div class="d-stars"></div>',
   }
-  const optionButtons = opts
-    .map((v, i) => `<button data-select="${i}" aria-pressed="${i === 0}">${v}</button>`)
-    .join("")
-  const example =
-    chapters[k]
-      ?.map(
-        (v, i) =>
-          `<div class="d-reading" data-page="${i}" ${i ? "hidden" : ""}><b>0${i + 1}　${opts[i]}</b>${k === "codex" || k === "signal" ? `<pre>${esc(t(v))}</pre>` : `<p>${t(v)}</p>`}</div>`,
-      )
-      .join("") || ""
-  let body = `<div class="d-row">${optionButtons}</div>${example}`
-  const action = (label) => `<button class="d-btn" data-apply>${label}</button>`
-  if (k === "signal" || k === "codex") body += action(t("Copy code|Copiar código"))
-  if (k === "prism")
-    body = `<div class="d-mix">${["hue", "speed", "fold"].map((v, i) => `<label>${opts[i]} <input type="range" data-mix="${v}" min="0" max="${i ? 2 : 360}" step="${i ? 0.05 : 1}" value="${d[v]}"><output>${d[v]}</output></label>`).join("")}</div>${action(t("Play tone|Reproducir tono"))} <button data-mute>${t("Stop|Detener")}</button>`
-  if (k === "ledger")
-    body += `<div class="d-bars">${bars([34, 58, 47, 61, 35, 69, 53, 81, 66, 74, 95, 84])}</div><b data-cash>$84,290</b>`
-  if (k === "orbit") body += `<div class="d-planet"></div>`
-  if (g === 1)
-    body += `<div class="d-row"><label>${t("Quantity|Cantidad")} <input type="number" value="1" min="1" max="99"></label>${action(t("Add to bag|Añadir a la bolsa"))}<button data-mute>${t("Empty bag|Vaciar bolsa")}</button></div>`
-  if (g === 2)
-    body += images(s)
-      .map(
-        (v, i) =>
-          `<figure data-page="${i}" ${i ? "hidden" : ""}><img loading="lazy" src="${photo(v)}" alt="${opts[i]}"><figcaption>0${i + 1} / 03　 ${opts[i]}</figcaption></figure>`,
-      )
-      .join("")
-  if (g === 3)
-    body += `<div class="d-row"><label>${t("Date|Fecha")} <input type="date" required></label>${action(t("Save draft|Guardar borrador"))}</div><small>${t("Preview only. No reservation will be sent.|Solo una vista previa. No se enviará ninguna reserva.")}</small>`
-  if (k === "grove")
-    body += `<label>${t("Months|Meses")} <input type="range" min="1" max="12" value="3"></label><p data-total></p>`
-  if (k === "after" || k === "commons") body += action(t("Add or remove|Añadir o quitar"))
-  if (k === "study" || (g === 5 && k !== "codex")) body += action(t("Next|Siguiente") + " →")
-  return `<div class="ds ds-${k} ${d.action ? "d-use-" + d.action : ""} ${d.echo ? "d-use-echo" : ""} ${d.lite ? "d-still" : ""}" lang="${lang}" style="${tokens(s, o)}" data-design="${k}" data-goal="${g}">
- <div class="d-hero">${pic}${panels[k] || ""}
+  const score = k === "prism" ? scoreMarkup(d, t) : null
+  const body = mini ? "" : (score?.body ?? story(s, o, lang, path, chapters))
+  return `<div class="ds ds-${k} ${d.backdrop ? "has-sky" : ""} ${d.action ? "d-use-" + d.action : ""} ${d.echo ? "d-use-echo" : ""} ${d.lite ? "d-still" : ""}" lang="${lang}" style="${tokens(s, o)}--veil:${d.intensity / 100}" data-design="${k}" data-goal="${g}">
+ <div class="d-hero">${pic}${panels[k] || ""}${k === "prism" ? (d.backdrop ? sky(d.backdrop) : "") : embellish(s, t, d)}
  <div class="d-top"><b>${esc(d.brand || s.brand)}</b><button data-go>${sub}　 ↘</button></div>
  <div class="d-lead"><h1${d.title || s.font !== d.font ? ' class="d-custom" style="--heading-size:' + Math.min(7.2, 30 / Math.sqrt((d.title || t(s.title)).length)) + 'cqw"' : ""}>${esc(d.title || t(s.title))}</h1><p>${t(s.story)}</p>
- <button class="d-btn" data-go>${esc(d.cta || t(s.cta))}　↗</button></div></div>
+ <button class="d-btn" data-go>${esc(d.cta || t(s.cta))}　↗</button></div>${score?.hero || ""}</div>
  ${mini ? "" : `<section class="d-body" tabindex="-1"><small>${t(s.kind)}　 /　 01</small><h2>${sub}</h2>${body}<output class="d-result" aria-live="polite"></output><button data-top>↑　${t("Back to top|Volver arriba")}</button></section>`}</div>`
 }
 
-// This function is also serialized into HTML exports. Keep dependencies explicit.
+// Serialized into a standalone document by the exporter. No network or account access.
 export function bindTemplate(root, prism, opts) {
   const k = root.dataset.design,
-    g = +root.dataset.goal,
-    t = (a, b) => (root.lang === "es" ? b : a)
+    g = +root.dataset.goal
   const q = (s) => root.querySelector(s),
-    all = (s) => [...root.querySelectorAll(s)],
-    buttons = all("[data-select]"),
-    labels = buttons.map((v) => v.textContent)
+    all = (s) => [...root.querySelectorAll(s)]
+  const buttons = all("[data-select]"),
+    labels = buttons.map((v) => (v.querySelector("span") || v).textContent)
+  const t = (a, b) => (root.lang === "es" ? b : a)
+  const motion = () => !opts.lite && !matchMedia("(prefers-reduced-motion:reduce)").matches
+  if (!q(".d-body")) return () => {}
+  const ctrl = new AbortController(),
+    listen = (el, name, fn) => el?.addEventListener(name, fn, { signal: ctrl.signal })
+  const say = (value) => (q(".d-result").textContent = value)
   let pick = 0,
-    audio,
-    oscillator,
-    stop,
-    bag = [],
-    set = new Set(),
-    phase = 0
-  const say = (m) => (q(".d-result").textContent = m)
-  const date = q("input[type=date]")
+    month = 11,
+    phase = 0,
+    feed = 0
+  const cart = labels.map(() => 0),
+    selected = new Set(),
+    numbers = q("input[type=number]"),
+    date = q("input[type=date]"),
+    slider = q("[data-detail]")
+  const cash = (n) =>
+    new Intl.NumberFormat(root.lang === "es" ? "es-US" : "en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(n)
+  const amounts = q("[data-prices]")?.dataset.prices.split(",").map(Number)
+  const monthly = [
+    [4075, 5240, 6824, 5970, 6441, 6562, 6208, 9203, 7751, 8064, 9260],
+    [2381, 3085, 4250, 3375, 3840, 3086, 3695, 4781, 3043, 3624, 4518],
+  ]
+  monthly.forEach((v, i) => v.push((i ? 44421 : 84290) - v.reduce((a, b) => a + b, 0)))
+  monthly.push(monthly[0].map((v, i) => v - monthly[1][i]))
+  function download(name, text, type = "text/plain") {
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob([text], { type }))
+    a.download = name
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 3500)
+  }
   if (date) {
     const now = new Date()
     date.min = date.value = new Date(+now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
   }
-  const change = () => {
-    if (k === "grove") {
-      let n = +q("input").value
-      q("[data-total]").textContent = n + " × $" + labels[pick] + " = $" + n * +labels[pick]
+  function change() {
+    const n = +(numbers?.value ?? 1),
+      quantity = numbers && !numbers.validity.valid ? 0 : n
+    const v = +slider?.value
+    if (slider) slider.nextElementSibling.textContent = String(v)
+    if (k === "ledger") {
+      const values = monthly[pick]
+      q("[data-cash]").textContent = cash(values.reduce((a, b) => a + b, 0))
+      all("[data-month]").forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(i === month))
+        b.firstChild.style.height = Math.max(2, (values[i] / Math.max(...values)) * 80) + "%"
+        b.title = cash(values[i])
+      })
+      const name = new Intl.DateTimeFormat(root.lang, { month: "long" }).format(new Date(2026, month, 1))
+      q("[data-focus]").textContent = name + " · " + labels[pick] + "　" + cash(values[month])
     }
-    if (k === "prism") {
-      const mix = { ...opts }
-      for (const input of all("[data-mix]")) {
-        mix[input.dataset.mix] = +input.value
-        input.nextElementSibling.textContent = input.value
-      }
-      stop?.()
-      stop = prism(q("canvas"), mix)
-      if (oscillator)
-        oscillator.frequency.setTargetAtTime(110 + mix.hue + mix.fold * 55, audio.currentTime, 0.04)
+    if (g === 1) {
+      q("[data-price]").textContent = cash(quantity * amounts[pick])
+      const img = q(".x-view img")
+      img.style.filter =
+        k === "form" ? ["", "sepia(.7) brightness(.68)", "grayscale(.6) brightness(1.12)"][pick] : ""
+      if (k === "flora") img.style.width = [69, 86, 100][pick] + "%"
+      if (k === "hertz") img.style.filter = ["", "sepia(.6)", "grayscale(1) contrast(1.3)"][pick]
+      q(".x-bag").hidden = !cart.some(Boolean)
+      const rows = q("[data-cart]")
+      rows.replaceChildren()
+      cart.forEach((qty, i) => {
+        if (!qty) return
+        const row = document.createElement("div"),
+          details = document.createElement("span"),
+          remove = document.createElement("button")
+        row.className = "x-flex"
+        details.textContent = qty + " × " + labels[i] + " · " + cash(qty * amounts[i])
+        remove.type = "button"
+        remove.dataset.remove = i
+        remove.textContent = "×"
+        remove.setAttribute("aria-label", t("Remove ", "Quitar ") + labels[i])
+        row.append(details, remove)
+        rows.appendChild(row)
+      })
+      q("[data-grand]").textContent = cash(cart.reduce((sum, v, i) => sum + v * amounts[i], 0))
+    }
+    if (g === 3) {
+      const when = date.value
+        ? new Intl.DateTimeFormat(root.lang, { dateStyle: "medium" }).format(new Date(date.value + "T12:00"))
+        : ""
+      q("[data-summary]").textContent = [
+        when,
+        labels[pick],
+        k === "sol" ? ["08:00", "12:00", "18:00"][pick] : "",
+      ]
+        .filter(Boolean)
+        .join(" · ")
+      q("[data-price]").textContent =
+        k === "care"
+          ? "30 min"
+          : quantity + " × " + cash(amounts[pick]) + " = " + cash(quantity * amounts[pick])
+      say("")
+    }
+    if (k === "study") {
+      const preview = q(".x-practice")
+      preview.firstChild.style.fontSize = 3 + v * 0.075 + "cqw"
+      preview.firstChild.style.marginBottom = (pick === 1 ? v / 3 : 4) + "px"
+      preview.firstChild.style.opacity = pick === 2 ? 0.15 + 0.0085 * v : 1
+      q("[data-apply]").textContent = selected.has(pick)
+        ? t("✓ Completed", "✓ Completado")
+        : t("Mark complete", "Completar")
+      q("[data-progress]").textContent = selected.size + " / 3"
+    }
+    if (k === "grove")
+      q("[data-total]").textContent = v + " × " + cash(+labels[pick]) + " = " + cash(v * +labels[pick])
+    if (k === "orbit") {
+      q(".x-universe").style.setProperty("--period", String(14 - 0.12 * v) + "s")
+      q(".x-universe").style.filter = "hue-rotate(" + pick * 92 + "deg)"
+      q("[data-world]").textContent = labels[pick]
+    }
+    if (k === "after" || k === "commons") {
+      q("[data-apply]").textContent = selected.has(pick)
+        ? t("Remove set", "Quitar de mi horario")
+        : t("Add to schedule", "Añadir al horario")
+      q("[data-lineup]").textContent =
+        [...selected]
+          .sort()
+          .map((i) => labels[i] + " · " + buttons[i].lastElementChild.textContent)
+          .join("\n") || t("Select an event to begin.", "Elige un evento para empezar.")
+      q("[data-plan]").disabled = !selected.size
+      buttons.forEach((el, i) => el.classList.toggle("chosen-set", selected.has(i)))
+    }
+    if (k === "void") {
+      q(".x-print").style.setProperty("--dot-size", v + "px")
+      q(".x-print img").style.filter = ["grayscale(1)", "saturate(4)", "invert(1) grayscale(1)"][pick]
+    }
+    if (k === "codex") {
+      const el = q(".x-sample"),
+        color = "hsl(" + Math.round(v * 3.6) + " 72% 44%)",
+        size = 1 + v * 0.05,
+        pad = Math.round(v * 0.36)
+      q("[data-page]:not([hidden]) pre").textContent = [
+        ":root { --accent: " + color + " }",
+        "h1 { font-size: " + size.toFixed(2) + "rem }",
+        "main { padding: " + pad + "px }",
+      ][pick]
+      el.style.color = pick === 0 ? color : ""
+      el.style.fontSize = pick === 1 ? size + "rem" : ""
+      el.style.padding = pick === 2 ? pad + "px" : ""
     }
   }
-  const select = (i) => {
-    pick = i
-    buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)))
-    all("[data-page]").forEach((p) => (p.hidden = +p.dataset.page !== i))
-    if (k === "orbit") q(".d-planet").style.filter = "hue-rotate(" + 120 * i + "deg)"
-    if (k === "ledger") {
-      let nums = [
-        [34, 58, 47, 61, 35, 69, 53, 81, 66, 74, 95, 84],
-        [22, 27, 32, 36, 29, 25, 39, 46, 45, 30, 27, 36],
-        [12, 31, 15, 25, 6, 44, 14, 35, 21, 44, 68, 48],
-      ][i]
-      all(".d-body .d-bars i").forEach((el, j) => (el.style.height = nums[j] + "%"))
-      q("[data-cash]").textContent = ["$84,290", "$44,421", "$39,869"][i]
-    }
-    if (g === 3) say("")
+  const choose = (i) => {
+    pick = (i + buttons.length) % buttons.length
+    buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === pick)))
+    all("[data-page]").forEach((el) => (el.hidden = +el.dataset.page !== pick))
+    all("[data-frame]").forEach((b, j) => b.setAttribute("aria-pressed", String(j === pick)))
+    all(".x-columns circle").forEach((v, j) => v.classList.toggle("chosen-node", j === pick))
+    if (k === "void") slider.value = [9, 4, 16][pick]
+    if (k === "study") slider.value = [60, 82, 46][pick]
+    if (k === "swell") q(".x-tide").style.setProperty("--tide", ["23%", "43%", "80%"][pick])
+    say("")
     change()
   }
-  const mute = () => {
-    audio?.close()
-    audio = null
-    oscillator = null
+  const jump = (el) => {
+    const host = root.closest(".dv-window")
+    const behavior = motion() ? "smooth" : "instant"
+    if (host)
+      host.scrollTo({
+        top: host.scrollTop + el.getBoundingClientRect().top - host.getBoundingClientRect().top,
+        behavior,
+      })
+    else el.scrollIntoView({ block: "start", behavior })
+    el.focus({ preventScroll: true })
   }
+  const csv = () =>
+    download(
+      "daybook.csv",
+      [
+        "M," + labels.join(","),
+        ...monthly[0].map((_, i) => [i + 1, ...monthly.map((arr) => arr[i])].join(",")),
+      ].join("\n"),
+      "text/csv",
+    )
+  const valid = () => (!date || date.reportValidity()) && (!numbers || numbers.reportValidity())
   function click(e) {
     const b = e.target.closest("button")
     if (!b) return
     const a = b.dataset
-    if ("select" in a) select(+a.select)
+    if ("select" in a) choose(+a.select)
+    if ("month" in a) {
+      month = +a.month
+      change()
+    }
+    if ("frame" in a) {
+      choose(+a.frame)
+      jump(q(".d-body"))
+    }
+    if ("prev" in a) choose(pick - 1)
+    if ("next" in a) choose(pick + 1)
     if ("top" in a) {
-      root.scrollIntoView({ block: "start" })
+      jump(q(".d-hero"))
       q("[data-go]").focus({ preventScroll: true })
     }
     if ("go" in a) {
-      if (k === "ledger" && b.classList.contains("d-btn")) {
-        const link = document.createElement("a")
-        link.href =
-          "data:text/csv;charset=utf-8," + encodeURIComponent(labels.join(",") + "\n84290,44421,39869")
-        link.download = "daybook.csv"
-        link.click()
-        return
-      }
+      if (k === "ledger" && b.classList.contains("d-btn")) return csv()
       if (k === "orbit" && b.classList.contains("d-btn")) {
         q(".d-space").style.filter = "hue-rotate(" + ++phase * 83 + "deg)"
         q(".d-space").style.rotate = phase * 66 + "deg"
+        choose(phase % 3)
         return
       }
-      q("section").focus({ preventScroll: true })
-      q("section").scrollIntoView({
-        block: "nearest",
-        behavior: opts.lite || matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth",
-      })
+      jump(q(".d-body"))
+    }
+    if ("csv" in a) csv()
+    if ("zoom" in a) {
+      const v = q(".x-exhibit,.x-view"),
+        on = v.classList.toggle("x-zoom")
+      b.setAttribute("aria-pressed", String(on))
+      b.textContent = on ? t("− Fit", "− Ajustar") : t("＋ Detail", "＋ Detalle")
+    }
+    if ("copy" in a) {
+      const code = q("[data-page]:not([hidden]) pre").textContent
+      if (navigator.clipboard)
+        navigator.clipboard.writeText(code).then(
+          () => say(t("Copied", "Copiado")),
+          () => say(code),
+        )
+      else say(code)
     }
     if ("mute" in a) {
-      mute()
-      bag = []
-      say(g === 1 ? t("Bag empty", "Bolsa vacía") : "")
+      cart.fill(0)
+      change()
+      say(t("Bag empty", "Bolsa vacía"))
     }
-    if ("apply" in a) {
-      if (k === "prism") {
-        mute()
-        if (!window.AudioContext) return say(t("Audio unavailable", "Audio no disponible"))
-        audio = new AudioContext()
-        oscillator = audio.createOscillator()
-        const vol = audio.createGain()
-        vol.gain.value = 0.035
-        oscillator.connect(vol).connect(audio.destination)
-        oscillator.start()
-        oscillator.stop(audio.currentTime + 6)
-        oscillator.onended = () => {
-          if (oscillator === eTone) mute()
-        }
-        const eTone = oscillator
+    if ("remove" in a) {
+      cart[+a.remove] = 0
+      change()
+      say(t("Removed", "Eliminado"))
+    }
+    if ("plan" in a && valid()) {
+      const text = all(".x-ticket h3,[data-summary],[data-price],[data-total],[data-lineup]")
+        .map((v) => v.textContent)
+        .join("\n")
+      download(
+        k + "-plan.txt",
+        q(".d-top b").textContent + "\n" + text + "\n" + t("Local example only", "Solo ejemplo local"),
+      )
+    }
+    if ("apply" in a && valid()) {
+      if (g === 1) {
+        cart[pick] += +numbers.value
+        change()
+        say(t("Added to bag", "Añadido a la bolsa") + " · " + labels[pick])
+      }
+      if (g === 3)
+        say(
+          t("Draft", "Borrador") +
+            " · " +
+            q("[data-summary]").textContent +
+            " · " +
+            q("[data-price]").textContent,
+        )
+      if (k === "after" || k === "commons" || k === "study") {
+        selected.has(pick) ? selected.delete(pick) : selected.add(pick)
         change()
       }
-      if (k === "signal" || k === "codex") {
-        const code = q("[data-page]:not([hidden]) pre").textContent
-        if (navigator.clipboard)
-          navigator.clipboard.writeText(code).then(
-            () => say(t("Copied", "Copiado")),
-            () => say(code),
-          )
-        else say(code)
+      if (k === "signal") {
+        const log = q(".x-feed"),
+          line = document.createElement("code")
+        line.textContent =
+          String(++feed).padStart(2, "0") + " → " + labels[pick] + " · " + [200, 202, 200][pick]
+        log.prepend(line)
+        if (log.children.length > 5) log.lastChild.remove()
       }
-      if (g === 1) {
-        const input = q("input")
-        if (!input.reportValidity()) return
-        bag.push(input.value + " × " + labels[pick])
-        say(t("Bag · ", "Bolsa · ") + bag.join(" / "))
-      }
-      if (g === 3) {
-        if (date.reportValidity()) say(t("Draft", "Borrador") + " · " + date.value + " · " + labels[pick])
-      }
-      if (k === "after" || k === "commons") {
-        set.has(pick) ? set.delete(pick) : set.add(pick)
-        say(
-          [...set]
-            .sort()
-            .map((i) => labels[i])
-            .join(" / ") || t("No events selected", "Sin eventos elegidos"),
-        )
-      }
-      if (k === "study" || (g === 5 && k !== "codex")) select((pick + 1) % buttons.length)
+      if (g === 5) choose(pick + 1)
     }
   }
   const hero = q(".d-hero"),
     main = q(".d-lead button")
-  if (opts.action === "magnet" && !opts.lite && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    hero.onpointermove = (e) => {
-      const r = main.getBoundingClientRect(),
-        x = e.clientX - r.left - r.width / 2,
-        y = e.clientY - r.top - r.height / 2
-      main.style.translate = Math.hypot(x, y) < r.width ? x * 0.17 + "px " + y * 0.22 + "px" : ""
-    }
-    hero.onpointerleave = () => (main.style.translate = "")
+  const zoom = q(".x-exhibit,.x-view")
+  listen(zoom, "pointermove", (e) => {
+    const r = zoom.getBoundingClientRect()
+    zoom.style.setProperty(
+      "--focus",
+      (100 * (e.clientX - r.left)) / r.width + "% " + (100 * (e.clientY - r.top)) / r.height + "%",
+    )
+  })
+  if (motion()) {
+    listen(hero, "pointermove", (e) => {
+      const rc = hero.getBoundingClientRect(),
+        u = (e.clientX - rc.left) / rc.width - 0.5,
+        v = (e.clientY - rc.top) / rc.height - 0.5
+      hero.style.setProperty("--u", u)
+      hero.style.setProperty("--v", v)
+      if (opts.action === "magnet") {
+        const r = main.getBoundingClientRect(),
+          x = e.clientX - r.left - r.width / 2,
+          y = e.clientY - r.top - r.height / 2
+        main.style.translate = Math.hypot(x, y) < r.width ? x * 0.17 + "px " + y * 0.22 + "px" : ""
+      }
+    })
+    listen(hero, "pointerleave", () => {
+      hero.style.setProperty("--u", 0)
+      hero.style.setProperty("--v", 0)
+      main.style.translate = ""
+    })
   }
-  change()
-  root.addEventListener("click", click)
-  root.addEventListener("input", change)
-  return () => {
-    hero.onpointermove = hero.onpointerleave = null
-    mute()
-    stop?.()
-    root.removeEventListener("click", click)
-    root.removeEventListener("input", change)
-  }
+  listen(root, "click", click)
+  listen(root, "input", change)
+  if (buttons.length) choose(0)
+  return () => ctrl.abort()
 }
