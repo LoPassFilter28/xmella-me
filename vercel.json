@@ -10,64 +10,99 @@
       "continue": true
     },
     {
+      "src": "/design-lab",
+      "status": 308,
+      "headers": {
+        "Location": "/design-lab/"
+      }
+    },
+    {
+      "src": "/design-lab/mcp",
+      "dest": "/api/design-lab"
+    },
+    {
       "src": "/ozama",
       "status": 308,
-      "headers": { "Location": "/ozama/" }
+      "headers": {
+        "Location": "/ozama/"
+      }
     },
     {
       "src": "/1888",
       "status": 308,
-      "headers": { "Location": "/1888/" }
+      "headers": {
+        "Location": "/1888/"
+      }
     },
     {
       "src": "/books",
       "status": 308,
-      "headers": { "Location": "/books/" }
+      "headers": {
+        "Location": "/books/"
+      }
     },
     {
       "src": "/living-library",
       "status": 308,
-      "headers": { "Location": "/living-library/" }
+      "headers": {
+        "Location": "/living-library/"
+      }
     },
     {
       "src": "/math",
       "status": 308,
-      "headers": { "Location": "/math/" }
+      "headers": {
+        "Location": "/math/"
+      }
     },
     {
       "src": "/us-dr-newspaper-timeline",
       "status": 308,
-      "headers": { "Location": "/us-dr/" }
+      "headers": {
+        "Location": "/us-dr/"
+      }
     },
     {
       "src": "/us-dr-newspaper-timeline/",
       "status": 308,
-      "headers": { "Location": "/us-dr/" }
+      "headers": {
+        "Location": "/us-dr/"
+      }
     },
     {
       "src": "/us-dr-newspaper-timeline/(.*)",
       "status": 308,
-      "headers": { "Location": "/us-dr/$1" }
+      "headers": {
+        "Location": "/us-dr/$1"
+      }
     },
     {
       "src": "/us-dr",
       "status": 308,
-      "headers": { "Location": "/us-dr/" }
+      "headers": {
+        "Location": "/us-dr/"
+      }
     },
     {
       "src": "/barskett",
       "status": 308,
-      "headers": { "Location": "/barskett/" }
+      "headers": {
+        "Location": "/barskett/"
+      }
     },
     {
       "src": "/tito-mella",
       "status": 308,
-      "headers": { "Location": "/tito-mella/" }
+      "headers": {
+        "Location": "/tito-mella/"
+      }
     },
     {
       "src": "/santo-domingo-commission",
       "status": 308,
-      "headers": { "Location": "/santo-domingo-commission/" }
+      "headers": {
+        "Location": "/santo-domingo-commission/"
+      }
     },
     {
       "src": "/us-dr/(.*)",
