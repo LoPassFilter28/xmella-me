@@ -1,3 +1,4 @@
+import { widget } from "./widgets.mjs"
 import { control } from "./controls.mjs"
 import { tr, esc, theme, sweets, tokens, typefaces } from "./model.mjs"
 import { bars } from "./templates.mjs"
@@ -102,7 +103,7 @@ export function piece(s, o, lang, path, uid) {
         html = `<button>${t("Archive item|Archivar elemento")} ↓</button>`
         break
       default:
-        html = control(k, t, path)
+        html = widget(k, t, path) || control(k, t, path)
     }
   return `<div class="dp dp-${s.category === "type" ? "type" : k} ${d.lite || !d.speed ? "d-still" : ""}" lang="${lang}" style="${tokens(s, o)}" data-piece="${k}"><div class="d-inside">${html}</div></div>`
 }

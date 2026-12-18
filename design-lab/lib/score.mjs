@@ -218,7 +218,7 @@ export function playScore(root, prism, settings) {
     if ("go" in v || "top" in v) {
       const target = q("go" in v ? "section" : ".d-hero")
       const container = root.closest(".dv-window")
-      if (container)
+      if (container && container.scrollHeight>container.clientHeight)
         container.scrollTo({
           top: container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top,
           behavior: motion() ? "smooth" : "instant",

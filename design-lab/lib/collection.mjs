@@ -1,5 +1,44 @@
 // A small number of functional families, each surfaced in context.
+export const widgets = [
+  ["seats", "Front Row|Primera fila", "Cinema seat picker|Selector de butacas", "plan", "after"],
+  ["stay", "Check In|Estancia", "Flexible date range|Rango de fechas", "plan", "cove"],
+  ["zone", "Overlap|Coincidencia", "Time zone planner|Planificador de zonas horarias", "plan", "care"],
+  [
+    "recipe",
+    "Mise en Place",
+    "Portions and ingredient list|Porciones y lista de ingredientes",
+    "plan",
+    "tavola",
+    "food",
+  ],
+  ["basket", "Carry On|Mi cesta", "Editable shopping cart|Carrito editable", "shop", "hertz", "headphones"],
+  ["variant", "Colorway|Edición", "Size and color picker|Selector de talla y color", "shop", "sprint", "shoe"],
+  ["split", "Fair Share|A medias", "Tip and bill splitter|Propina y reparto de cuenta", "shop", "tavola"],
+  ["voucher", "Peel|Cupón", "Redeem a sample coupon|Canjear un cupón de prueba", "shop", "flora"],
+  ["budget", "Price Lens|Presupuesto límite", "Price range and results|Precios y resultados", "shop", "form"],
+  ["matrix", "Side by Side|En paralelo", "Compare product features|Comparar prestaciones", "shop", "hertz"],
+  ["crop", "Viewfinder|Visor", "Photo framing and CSS|Encuadre de fotos y CSS", "display", "muse", "portrait"],
+  ["read", "Ink Test|Prueba de tinta", "Text contrast checker|Comprobador de contraste", "display", "codex"],
+  ["tags", "Keywords|Palabras clave", "Editable tag input|Campo de etiquetas", "tasks", "grid"],
+  ["consent", "Your Call|Tú decides", "Privacy preferences|Preferencias de privacidad", "tasks", "signal"],
+  ["crumb", "Pathfinder|Ruta", "Folder breadcrumbs|Ruta de carpetas", "navigate", "codex"],
+  ["sort", "Podium|Podio", "Sortable results table|Tabla ordenable", "display", "ledger"],
+  ["poll", "Show of Hands|Votación", "Live poll results|Resultados de encuesta", "actions", "commons"],
+  [
+    "ring",
+    "Breakdown|Distribución",
+    "Interactive donut chart|Gráfico de anillo interactivo",
+    "display",
+    "ledger",
+  ],
+  ["keys", "Number Pad|Teclado", "Pocket calculator|Calculadora de bolsillo", "tasks", "ledger"],
+  ["page", "Chapter Index|Capítulos", "Paginated reading list|Lista de lectura paginada", "navigate", "study"],
+]
+export const widgetByName = Object.fromEntries(
+  widgets.map(([id, , , group, system, photo]) => [id, { group, system, photo }]),
+)
 export const additions = [
+  ...widgets.map(([k, title, kind]) => [k, title, "ui", kind]),
   [
     "atlas",
     "Night Atlas|Atlas nocturno",
@@ -39,12 +78,15 @@ export const families = {
   spaces: ["Scenes|Escenas", "atlas veil warp prismatoid ribbons"],
   patterns: ["Patterns|Patrones", "ion sonar relief current orbital pulse"],
   gestures: ["Type & gestures|Texto y gestos", "echo magnet decoder vinyl reveal"],
+  shop: ["Shopping|Compras", ""],
+  plan: ["Planning|Planificación", ""],
   tasks: ["Inputs|Entradas", "quantity slots form choice spring rank drop digits writer"],
   navigate: ["Navigation|Navegación", "dock steps segments spot menu drawer branch"],
   display: ["Media & data|Medios y datos", "tilt pin chart compare stack gauge palette"],
   actions: ["Actions|Acciones", "stellar like toast faq copy timer inbox calc"],
 }
-export const familyFor = (key) => Object.keys(families).find((k) => families[k][1].split(" ").includes(key))
+export const familyFor = (key) =>
+  widgetByName[key]?.group || Object.keys(families).find((k) => families[k][1].split(" ").includes(key))
 export const pairing = {
   ledger: "chart calc gauge",
   prism: "ribbons stellar ion",

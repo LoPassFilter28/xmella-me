@@ -16,7 +16,7 @@ import {
   styleSheet,
   theme,
 } from "./model.mjs"
-import { iconNames, svgIcon } from "./icons.mjs"
+import { resolveIcon, searchIcons, svgIcon } from "./icons.mjs"
 import { standalone } from "./engine.mjs"
 const string = (maxLength = 100) => ({ type: "string", maxLength })
 const choice = (values) => ({ type: "string", enum: values })
@@ -94,13 +94,21 @@ export const tools = [
     { id, settings, format: choice(["html", "css"]), language },
     ["id"],
   ),
-  tool("icon", "Return SVG artwork or omit name to list available icons.", {
-    name: choice(iconNames),
-    color,
-    stroke: num(0.5, 4),
-    hue: num(0, 360),
-    size: num(12, 1024),
-  }),
+  tool(
+    "icon",
+    "Search paired Candy and Lucide icons by query or page, or supply a name and style for an SVG. Omit name for up to 60 names by default. Candy uses hue, Lucide uses color and stroke. Use explicit style for unambiguous legacy names.",
+    {
+      name: string(100),
+      style: choice(["candy", "lucide"]),
+      query: string(100),
+      offset: { ...num(0, 10000), multipleOf: 1 },
+      limit: { ...num(1, 200), multipleOf: 1 },
+      color,
+      stroke: num(0.5, 4),
+      hue: num(0, 360),
+      size: num(12, 1024),
+    },
+  ),
   tool(
     "propose_bench",
     "Build a Work Bench review URL from the supplied choices, wording and overrides. Settings and notes are keyed by item ID. The link contains these data. No project is changed.",
@@ -108,7 +116,7 @@ export const tools = [
     ["selected_ids"],
   ),
 ]
-export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.1.0" }
+export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.2.0" }
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"]
 const valid = (v, s) => {
   if (!s) return false
@@ -167,7 +175,21 @@ export function run(name, a) {
               .every((v) => (localized(s, "en") + " " + localized(s, "es")).includes(v))),
       )
       .map(list)
-  if (name === "icon") return a.name ? { svg: svgIcon(a.name, a) } : iconNames
+  if (name === "icon") {
+    if (a.name !== undefined) {
+      const name = resolveIcon(a.name, a.style)
+      if (!name) return { error: "Unknown icon", name: a.name }
+      return {
+        name,
+        style: a.style || (["heart", "star", "bolt", "bloom"].includes(a.name) ? "candy" : "lucide"),
+        svg: svgIcon(a.name, a),
+        source: "https://lucide.dev/icons/" + name,
+      }
+    }
+    const list = searchIcons(a.query),
+      from = a.offset || 0
+    return list.slice(from, from + (a.limit || 60))
+  }
   if (name === "propose_bench") {
     const invalid = [...a.selected_ids, ...Object.keys(a.notes || {}), ...Object.keys(a.settings || {})].filter(
       (id) => !find(id) || !a.selected_ids.includes(id),

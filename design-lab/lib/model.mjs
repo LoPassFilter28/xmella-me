@@ -1,4 +1,4 @@
-import { additions, familyFor, fieldNames, families, skyMap } from "./collection.mjs"
+import { widgetByName, additions, familyFor, fieldNames, families, skyMap } from "./collection.mjs"
 import { references } from "./references.mjs"
 import { systems, goals, vibes, typefaces, photos, tr, categories } from "./catalog.mjs"
 import { fontFiles, sweets } from "./assets.mjs"
@@ -40,10 +40,13 @@ export const pieces = [...rows, ...additions].map(([key, name, category, kind], 
   group: familyFor(key),
   cost: key === "ribbons" || fieldNames.includes(key) ? "high" : "low",
   related: systems
-    .filter((s) => s.related.includes("piece:" + key))
+    .filter((s) => s.related.includes("piece:" + key) || widgetByName[key]?.system === s.key)
     .map((s) => s.id)
     .slice(0, 3),
-  photo: { pin: "headphones", compare: "house", stack: "lake", reveal: "dune" }[key] || "",
+  photo:
+    widgetByName[key]?.photo ||
+    { pin: "headphones", compare: "house", stack: "lake", reveal: "dune" }[key] ||
+    "",
 }))
 export const fontName = (k) => typefaces[k].replace(" Variable", "")
 export const types = Object.keys(typefaces).map((k) => ({

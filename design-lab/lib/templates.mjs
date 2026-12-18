@@ -231,7 +231,7 @@ export function bindTemplate(root, prism, opts) {
   const jump = (el) => {
     const host = root.closest(".dv-window")
     const behavior = motion() ? "smooth" : "instant"
-    if (host)
+    if (host && host.scrollHeight>host.clientHeight)
       host.scrollTo({
         top: host.scrollTop + el.getBoundingClientRect().top - host.getBoundingClientRect().top,
         behavior,
