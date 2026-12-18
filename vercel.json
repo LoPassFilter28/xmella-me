@@ -10,6 +10,25 @@
       "continue": true
     },
     {
+      "src": "/divino",
+      "status": 308,
+      "headers": {
+        "Location": "/divino/"
+      }
+    },
+    {
+      "src": "/divino/mcp",
+      "dest": "/api/design-lab"
+    },
+    {
+      "src": "/divino/",
+      "dest": "/design-lab/index.html"
+    },
+    {
+      "src": "/divino/(.*)",
+      "dest": "/design-lab/$1"
+    },
+    {
       "src": "/design-lab",
       "status": 308,
       "headers": {
