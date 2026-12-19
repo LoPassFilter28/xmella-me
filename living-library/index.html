@@ -20,7 +20,7 @@
   <script defer src="./assets/player.js"></script>
   <script defer src="./assets/constellations.js"></script>
   <script defer src="./assets/studio.js"></script>
-</head>
+<script>try{const p=JSON.parse(sessionStorage.getItem("xm-pixel-pass"));if(p&&p.path===location.pathname&&p.until>Date.now()&&/^#[0-9a-f]{6}$/i.test(p.color)&&!matchMedia("(prefers-reduced-motion:reduce)").matches){window.xmIncoming=p;const s=document.createElement("style");s.id="xm-cover";s.textContent="html:after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:"+p.color+"}";document.head.append(s);const a=document.createElement("script");a.src="/project-pixels.js";a.onerror=()=>s.remove();document.head.append(a);setTimeout(()=>s.remove(),2600)}}catch{}</script></head>
 <body class="cover">
 <main id="stage" aria-label="Living Library audiovisual experience">
   <canvas id="scene" aria-hidden="true"></canvas>

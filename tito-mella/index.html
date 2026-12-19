@@ -407,7 +407,7 @@ try {
   document.head.appendChild(phScript);
 } catch (e) { /* analytics never breaks the page */ }
 </script>
-</head>
+<script>try{const p=JSON.parse(sessionStorage.getItem("xm-pixel-pass"));if(p&&p.path===location.pathname&&p.until>Date.now()&&/^#[0-9a-f]{6}$/i.test(p.color)&&!matchMedia("(prefers-reduced-motion:reduce)").matches){window.xmIncoming=p;const s=document.createElement("style");s.id="xm-cover";s.textContent="html:after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:"+p.color+"}";document.head.append(s);const a=document.createElement("script");a.src="/project-pixels.js";a.onerror=()=>s.remove();document.head.append(a);setTimeout(()=>s.remove(),2600)}}catch{}</script></head>
 <body data-lang="es" data-theme="light">
 <script>(function(){var l=localStorage.getItem('xm-lang');if(l){document.body.dataset.lang=l;document.documentElement.lang=l;}
 var t=localStorage.getItem('xm-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';

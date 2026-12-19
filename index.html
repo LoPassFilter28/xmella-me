@@ -1,62 +1,168 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#c8c4bc"><meta name="description" content="xMella.me — history, archives and projects.">
-  <title>xMella.me</title>
-  <link rel="icon" href="./assets/index-mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/veiled-marble.png" as="image" media="(min-width:768px)">
-  <link rel="preload" href="./assets/type-2.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css"><script src="./main.js" defer></script>
-</head>
-<body>
-  <div class="gallery">
-    <header><h1><a class="brand" href="./">xMella<span>.me</span></a></h1></header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eeeae2" />
+    <meta name="description" content="History, archives and digital projects by xMella." />
+    <title>xMella.me</title>
+    <link rel="icon" href="./assets/index-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/type-2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/type-5.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        document.documentElement.dataset.night = String(
+          (localStorage.getItem("xm-light") ||
+            (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day")) === "night",
+        )
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./gallery.css" />
+    <script src="./project-pixels.js" defer></script>
+    <script src="./gallery.js" defer></script>
+  </head>
+  <body>
     <main>
-      <div class="sculpture"><picture><source media="(max-width:767px)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E"><img src="./assets/veiled-marble.png" alt="Veiled marble bust" width="1086" height="1448" fetchpriority="high"></picture></div>
-      <nav class="cards" aria-label="Collections and projects">
-        <a class="card featured library" href="./living-library/">
-          <h2>Living<br><em>Library</em></h2>
-          <span class="orrery" aria-hidden="true"></span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card featured press" href="https://xmella.me/us-dr-newspaper-timeline/index.html">
-          <h2>DR in the<br> American<br> Press</h2>
-          <div class="clipping" aria-hidden="true"><div class="paper-back"></div><img src="./assets/newspaper-1847.jpg" alt="" width="380" height="520"></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card has-mark" href="./books/">
-          <h2>Books</h2>
-          <div class="card-mark" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M26 92h72"/><rect x="34" y="34" width="13" height="58" rx="1.5"/><rect x="51" y="26" width="15" height="66" rx="1.5"/><path d="M51 38h15M51 80h15"/><path d="M71 92 84 36l12 3-13 53z"/></svg></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card has-mark" href="./math/">
-          <h2>Math<br>Visualizer</h2>
-          <div class="card-mark" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="18" y="30" width="84" height="52"/><path d="M70 30v52M70 62h32M82 62v20"/><path d="M18 82A52 52 0 0 1 70 30A32 32 0 0 1 102 62A20 20 0 0 1 82 82A12 12 0 0 1 70 70A8 8 0 0 1 78 62"/></svg></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card design-lab" href="./divino/">
-          <h2>Divino</h2>
-          <span class="prism" aria-hidden="true"></span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card fortaleza" href="https://xmella.me/ozama/">
-          <h2>Fortaleza<br>Ozama</h2>
-          <div class="card-photo" aria-hidden="true"></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card has-mark" href="https://xmella.me/tito-mella/">
-          <h2>Tito<br>Mella</h2>
-          <div class="card-mark" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="66" cy="56" r="30"/><path d="M66 20v72M30 56h72"/><path d="M66 34l6 22-6 22-6-22z"/><path d="M24 94h80"/></svg></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-        <a class="card has-mark" href="http://www.407.fyi">
-          <h2>407.fyi</h2>
-          <div class="card-mark" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="68" cy="60" r="34"/><circle cx="68" cy="60" r="19"/><circle cx="68" cy="60" r="4"/><path d="M68 18v16M68 86v16M26 60h16M94 60h16"/></svg></div>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
-        </a>
-      </nav>
+      <header>
+        <h1>
+          <a href="./">xMella<span>.me</span></a>
+        </h1>
+        <div class="actions">
+          <button type="button" id="lights" aria-label="Night mode" title="Night mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z" />
+              <path d="M17 3v5m-2.5-2.5h5" />
+            </svg>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.6 1.6M17.4 17.4 19 19M5 19l1.6-1.6M17.4 6.6 19 5" />
+            </svg>
+          </button>
+          <button type="button" id="projects" aria-expanded="true" aria-controls="collection">
+            Projects <span></span>
+          </button>
+        </div>
+      </header>
+      <div class="installation">
+        <figure aria-label="Veiled marble bust">
+          <canvas id="pillar" aria-hidden="true"></canvas>
+          <div class="bust">
+            <picture
+              ><source media="(max-width: 820px)" srcset="./marble-mobile.webp" />
+              <img
+                width="1086"
+                height="1448"
+                src="./assets/veiled-marble.png"
+                alt="Veiled marble bust"
+                draggable="false"
+                fetchpriority="high" /></picture
+            ><picture aria-hidden="true"
+              ><source media="(max-width: 820px)" srcset="./marble-mobile.webp" />
+              <img
+                width="1086"
+                height="1448"
+                src="./assets/veiled-marble.png"
+                alt=""
+                draggable="false"
+                fetchpriority="high"
+            /></picture>
+          </div>
+        </figure>
+        <nav id="collection" aria-label="Collections and projects">
+          <a
+            class="card library"
+            href="./living-library/"
+            style="--tone: #265884; --tilt: -4deg; --i: 0"
+            data-color="#265884"
+          >
+            <span class="art" aria-hidden="true"><i class="orbit"></i></span>
+            <h2>Living<br /><em>Library</em></h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card press"
+            href="./us-dr/"
+            style="--tone: #c04737; --tilt: 3deg; --i: 1"
+            data-color="#c04737"
+          >
+            <span class="art" aria-hidden="true"><i class="paper"></i></span>
+            <h2>DR in the<br />American Press</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card books"
+            href="./books/"
+            style="--tone: #b34a59; --tilt: 3deg; --i: 2"
+            data-color="#b34a59"
+          >
+            <span class="art" aria-hidden="true"
+              ><i class="shelf"><b></b><b></b><b></b><b></b><b></b></i
+            ></span>
+            <h2>Books</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card math"
+            href="./math/"
+            style="--tone: #2864dc; --tilt: -3deg; --i: 3"
+            data-color="#2864dc"
+          >
+            <span class="art" aria-hidden="true"><svg class="seeds" viewBox="0 0 140 140"></svg></span>
+            <h2>Math<br />Visualizer</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card design"
+            href="./divino/"
+            style="--tone: #8445f4; --tilt: -3deg; --i: 4"
+            data-color="#8445f4"
+          >
+            <span class="art" aria-hidden="true"><i class="ribbon"></i></span>
+            <h2>Divino</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card fort"
+            href="./ozama/"
+            style="--tone: #a7571b; --tilt: 4deg; --i: 5"
+            data-color="#a7571b"
+          >
+            <span class="art" aria-hidden="true"><i class="tower"></i></span>
+            <h2>Fortaleza<br />Ozama</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card tito"
+            href="./tito-mella/"
+            style="--tone: #098174; --tilt: 4deg; --i: 6"
+            data-color="#098174"
+          >
+            <span class="art" aria-hidden="true"><svg class="marine" viewBox="0 0 140 140"></svg></span>
+            <h2>Tito Mella</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a
+            class="card signal"
+            href="https://407.fyi/"
+            style="--tone: #cb4c75; --tilt: -4deg; --i: 7"
+            data-color="#cb4c75"
+          >
+            <span class="art" aria-hidden="true"><svg class="pulse" viewBox="0 0 140 140"></svg></span>
+            <h2>407.fyi</h2>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+        </nav>
+      </div>
+      <footer>
+        <details>
+          <summary>Design credits</summary>
+          <div>
+            Inspired by React Bits <a href="https://reactbits.dev/c/components/bubble-menu">Bubble Menu</a> ·
+            <a href="https://reactbits.dev/advent/12">Pixels</a> ·
+            <a href="https://reactbits.dev/backgrounds/light-pillar">Light Pillar</a>
+          </div>
+        </details>
+      </footer>
     </main>
-  </div>
-</body>
+  </body>
 </html>

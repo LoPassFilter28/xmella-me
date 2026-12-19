@@ -1,3 +1,5 @@
+import { discover, groups } from "./studies.mjs"
+import { letters, renderLetter, limits, inspiration } from "./letters.mjs"
 import { fieldNames, families } from "./collection.mjs"
 import {
   items,
@@ -74,6 +76,32 @@ const board = {
   settings: { type: "object", additionalProperties: settings },
 }
 export const tools = [
+  tool(
+    "email",
+    "List the six email layouts or provide a template and optional copy to return HTML, subject and plain text. Preview only. Sample links and sender details need replacement before use.",
+    {
+      language,
+      template: choice(letters.map((r) => r[0])),
+      fields: {
+        type: "object",
+        properties: Object.fromEntries(
+          Object.entries(limits).map(([k, max]) => [k, k === "accent" ? color : string(max)]),
+        ),
+        additionalProperties: false,
+      },
+    },
+  ),
+  tool(
+    "studies",
+    "Discover original Divino studies with direct links to their React Bits sources. Up to 24 results by default.",
+    {
+      language,
+      group: choice(Object.keys(groups)),
+      query: string(110),
+      offset: { ...num(0, 1000), multipleOf: 1 },
+      limit: { ...num(1, 150), multipleOf: 1 },
+    },
+  ),
   tool("browse", "List Divino designs and components. Filters are optional and results retain catalog order.", {
     query: string(150),
     category: choice(Object.keys(categories)),
@@ -116,7 +144,7 @@ export const tools = [
     ["selected_ids"],
   ),
 ]
-export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.2.0" }
+export const info = { name: "divino-mcp", title: "Divino MCP", version: "6.3.0" }
 const versions = ["2025-11-25", "2025-06-18", "2025-03-26"]
 const valid = (v, s) => {
   if (!s) return false
@@ -151,6 +179,31 @@ const valid = (v, s) => {
 export function run(name, a) {
   const lang = a.language || "en",
     t = (v) => tr(v, lang)
+  if (name === "email")
+    return a.template
+      ? renderLetter(a.template, lang, a.fields)
+      : letters.map(([template, label]) => ({
+          template,
+          name: t(label),
+          source: inspiration,
+          preview: base + "#mail",
+        }))
+  if (name === "studies") {
+    const hits = discover(a.query, a.group),
+      from = a.offset || 0
+    return {
+      total: hits.length,
+      items: hits
+        .slice(from, from + (a.limit || 24))
+        .map(({ name, group, id, es, source }) => ({
+          name,
+          group,
+          source,
+          preview: base + "#bits/" + id,
+          ...(lang === "es" ? { es } : {}),
+        })),
+    }
+  }
   const list = (s) => ({
     id: s.id,
     name: t(s.name),
