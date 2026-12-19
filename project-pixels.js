@@ -1,4 +1,4 @@
-// Pixel curtain inspired by reactbits.dev/advent/12. Both halves total 2.5 seconds.
+// Pixel curtain inspired by reactbits.dev/advent/12. Divino uses only a brief outgoing sweep.
 ;(() => {
   const reduced = matchMedia("(prefers-reduced-motion:reduce)")
   const overlay = document.createElement("canvas"),
@@ -22,7 +22,7 @@
   addEventListener("pageshow", (e) => {
     if (e.persisted) clear()
   })
-  function sweep(p, arriving, done) {
+  function sweep(p, arriving, done, quick = false) {
     if (!ctx || reduced.matches) {
       clear()
       done()
@@ -37,7 +37,7 @@
     overlay.style.cssText =
       "position:fixed;inset:0;width:100%;height:100%;z-index:2147483647;pointer-events:none"
     root.append(overlay)
-    root.setAttribute("data-crossing", "")
+    if (!quick) root.setAttribute("data-crossing", "")
     const ox = w * p.x,
       oy = h * p.y,
       d = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy))
@@ -47,9 +47,10 @@
         const f = Math.hypot(x - ox, y - oy) / d
         cells.push([x, y, Math.max(0, f * 0.68 + Math.random() * 0.15), Math.random() * 0.4 + 0.6])
       }
-    const start = performance.now()
+    const duration = quick ? 220 : half
+    const start = performance.now() - (quick ? 40 : 0)
     function animate(now) {
-      const u = reduced.matches ? 1 : Math.min(1, (now - start) / half),
+      const u = reduced.matches ? 1 : Math.min(1, (now - start) / duration),
         v = u * u * (3 - 2 * u)
       ctx.clearRect(0, 0, w, h)
       ctx.fillStyle = p.color
@@ -64,7 +65,7 @@
       if (u < 1) frame = requestAnimationFrame(animate)
       else done()
     }
-    animate(start)
+    animate(quick ? start + 40 : start)
     document.getElementById("xm-cover")?.remove()
   }
   if (window.xmIncoming) {
@@ -98,7 +99,6 @@
       e.preventDefault()
       return
     }
-    e.preventDefault()
     const r = link.getBoundingClientRect()
     const p = {
       x: (e.detail ? e.clientX : r.x + r.width / 2) / innerWidth,
@@ -106,6 +106,14 @@
       color: link.dataset.color,
       path: link.pathname,
     }
+    // Let the native link navigate immediately. Never pass a curtain into Divino.
+    if (location.pathname === "/" && link.origin === location.origin && link.pathname === "/divino/") {
+      clear()
+      sweep(p, false, clear, true)
+      wait = setTimeout(clear, 240)
+      return
+    }
+    e.preventDefault()
     if (link.origin === location.origin) {
       const hint = document.createElement("link")
       hint.rel = "prefetch"

@@ -133,7 +133,7 @@ const lines = {
   ],
 }
 export const line = (s, l) => lines[s.key]?.map((v) => tr(v, l))
-export function embellish(s, t, d) {
+export function embellish(s, t, d, mini) {
   const k = s.key
   const rings = `<div class="x-rings">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>`
   const seal = `<svg aria-hidden="true" viewBox="-50 -50 100 100" class="x-seal">${[...t(k === "tavola" ? "FATTO A MANO · TAVOLA · " : "REDLINE • ATHLETICS • ")].map((v, i, a) => `<text fill="currentColor" x="0" y="-37" text-anchor="middle" transform="rotate(${(360 * i) / a.length})">${v}</text>`).join("")}<path d="M-19 0h38M0-19v38M-14 -14l28 28M14-14l-28 28" stroke="currentColor" stroke-width="4"/></svg>`
@@ -164,7 +164,7 @@ export function embellish(s, t, d) {
     swell: "",
     void: '<div class="x-screen"></div><div class="x-cross">＋</div>',
   }
-  return visual + (motifs[k] || "") + badge
+  return (mini ? "" : visual) + (motifs[k] || "") + badge
 }
 export function story(s, o, lang, path, chapters) {
   const t = (v) => tr(v, lang),

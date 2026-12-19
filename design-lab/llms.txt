@@ -1,0 +1,18 @@
+# Divino MCP
+
+Divino is a bilingual design workbench. Work Bench projects stay in the browser.
+The stateless server offers seven read-only tools over Streamable HTTP.
+
+POST https://xmella.me/divino/mcp
+MCP protocol version 2025-03-26
+Use JSON-RPC 2.0 with Content-Type application/json. Call tools/list for input schemas.
+
+## Read-only tools
+
+- email · List the six email layouts or provide a template and optional copy to return HTML, subject and plain text. Preview only. Sample links and sender details need replacement before use.
+- studies · Discover original Divino studies with direct links to their React Bits sources. Up to 24 results by default.
+- browse · List Divino designs and components. Filters are optional and results retain catalog order.
+- inspect · Read an idea, supported design tokens, relevant examples, preview and original source links.
+- render · Return a customizable, standalone HTML prototype or CSS variables. Photos and fonts use web URLs. Commerce and scheduling are local examples.
+- icon · Search paired Candy and Lucide icons by query or page, or supply a name and style for an SVG. Omit name for up to 60 names by default. Candy uses hue, Lucide uses color and stroke. Use explicit style for unambiguous legacy names.
+- propose_bench · Build a Work Bench review URL from the supplied choices, wording and overrides. Settings and notes are keyed by item ID. The link contains these data. No project is changed.

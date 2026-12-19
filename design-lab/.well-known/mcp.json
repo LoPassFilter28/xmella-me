@@ -1,0 +1,47 @@
+{
+  "name": "divino-mcp",
+  "title": "Divino MCP",
+  "version": "6.3.0",
+  "endpoint": "https://xmella.me/divino/mcp",
+  "protocolVersion": "2025-03-26",
+  "transport": "streamable-http",
+  "method": "POST",
+  "stateless": true,
+  "tools": [
+    {
+      "name": "email",
+      "description": "List the six email layouts or provide a template and optional copy to return HTML, subject and plain text. Preview only. Sample links and sender details need replacement before use.",
+      "readOnly": true
+    },
+    {
+      "name": "studies",
+      "description": "Discover original Divino studies with direct links to their React Bits sources. Up to 24 results by default.",
+      "readOnly": true
+    },
+    {
+      "name": "browse",
+      "description": "List Divino designs and components. Filters are optional and results retain catalog order.",
+      "readOnly": true
+    },
+    {
+      "name": "inspect",
+      "description": "Read an idea, supported design tokens, relevant examples, preview and original source links.",
+      "readOnly": true
+    },
+    {
+      "name": "render",
+      "description": "Return a customizable, standalone HTML prototype or CSS variables. Photos and fonts use web URLs. Commerce and scheduling are local examples.",
+      "readOnly": true
+    },
+    {
+      "name": "icon",
+      "description": "Search paired Candy and Lucide icons by query or page, or supply a name and style for an SVG. Omit name for up to 60 names by default. Candy uses hue, Lucide uses color and stroke. Use explicit style for unambiguous legacy names.",
+      "readOnly": true
+    },
+    {
+      "name": "propose_bench",
+      "description": "Build a Work Bench review URL from the supplied choices, wording and overrides. Settings and notes are keyed by item ID. The link contains these data. No project is changed.",
+      "readOnly": true
+    }
+  ]
+}

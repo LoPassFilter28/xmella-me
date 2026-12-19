@@ -35,6 +35,8 @@ export const templateCSS = `
 .d-data b{font-size:4.6cqw;letter-spacing:-.05em}
 .d-data em{color:#167852;background:#d9fbeb;border-radius:2em;padding:.3em .55em;font:inherit}
 .d-bars{height:19cqw;display:flex;align-items:flex-end;gap:2%;margin:2cqw auto;background:repeating-linear-gradient(#8299af33 0 1px,transparent 1px 25%)}
+.d-data :is(.d-bars,.d-months){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2%}
+.d-data .d-months{text-align:center;font-variant-numeric:tabular-nums;font-size:.8em}
 .d-bars i{flex:1;background:var(--tint);border-radius:.6cqw .6cqw 0 0;transition:height .42s}
 .d-bars i:nth-child(3n+1){opacity:.55}
 .ds-prism .d-hero{background:radial-gradient(ellipse at 70% 50%,#4c217a,transparent 68%)}

@@ -44,18 +44,18 @@ export function template(s, o, lang, path, mini) {
     ? `<img class="d-photo" src="${photo(s.photo)}" alt="" loading="${mini ? "lazy" : "eager"}">`
     : ""
   const panels = {
-    ledger: `<div class="d-data"><b>$84,290</b> <em>↗ 12.8%</em><div class="d-bars">${bars([34, 58, 47, 61, 35, 69, 53, 81, 66, 74, 95, 84])}</div><small>01　　 03　　 05　　 07　　 09　　 12</small></div>`,
+    ledger: `<div class="d-data"><b>$84,290</b> <em>↗ 12.8%</em><div class="d-bars">${bars([34, 58, 47, 61, 35, 69, 53, 81, 66, 74, 95, 84])}</div><small class="d-months">${Array.from({ length: 12 }, (_, i) => `<span>${String(i + 1).padStart(2, "0")}</span>`).join("")}</small></div>`,
     signal: `<pre class="d-code">●  ●  ●\n\n<span>→ ${t("Connected|Conectado")}</span>\n\n  { "id": "sg_851",\n    "status": 200,\n    "time": "31ms" }\n\n<span>▮</span></pre>`,
     orbit: `<div class="d-space"><i></i><i></i><i></i></div>`,
     care: `<div class="d-week"><b>✚　${sub}</b><div>${Array.from({ length: 28 }, (_, i) => `<i>${i + 1}</i>`).join("")}</div></div>`,
     study: `<div class="d-notes"><b>Aa</b><i>✳</i><small>01 / 03</small></div>`,
     codex: `<pre class="d-code">:root {\n  --accent: #284bb7;\n}\n\n<span>h1 { color: var(--accent) }</span></pre>`,
-    prism: '<canvas class="d-light"></canvas><div class="d-stars"></div>',
+    prism: mini ? "" : '<canvas class="d-light"></canvas><div class="d-stars"></div>',
   }
   const score = k === "prism" ? scoreMarkup(d, t) : null
   const body = mini ? "" : (score?.body ?? story(s, o, lang, path, chapters))
   return `<div class="ds ds-${k} ${d.backdrop ? "has-sky" : ""} ${d.action ? "d-use-" + d.action : ""} ${d.echo ? "d-use-echo" : ""} ${d.lite ? "d-still" : ""}" lang="${lang}" style="${tokens(s, o)}--veil:${d.intensity / 100}" data-design="${k}" data-goal="${g}">
- <div class="d-hero">${pic}${panels[k] || ""}${k === "prism" ? (d.backdrop ? sky(d.backdrop) : "") : embellish(s, t, d)}
+ <div class="d-hero">${pic}${panels[k] || ""}${k === "prism" ? (!mini && d.backdrop ? sky(d.backdrop) : "") : embellish(s, t, d, mini)}
  <div class="d-top"><b>${esc(d.brand || s.brand)}</b><button data-go>${sub}　 ↘</button></div>
  <div class="d-lead"><h1${d.title || s.font !== d.font ? ' class="d-custom" style="--heading-size:' + Math.min(7.2, 30 / Math.sqrt((d.title || t(s.title)).length)) + 'cqw"' : ""}>${esc(d.title || t(s.title))}</h1><p>${t(s.story)}</p>
  <button class="d-btn" data-go>${esc(d.cta || t(s.cta))}　↗</button></div>${score?.hero || ""}</div>

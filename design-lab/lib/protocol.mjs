@@ -321,24 +321,30 @@ export function parse(line) {
     }
   }
 }
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id",
+}
+const empty = (status) => new Response(null, { status, headers: cors })
+export function OPTIONS() {
+  return empty(204)
+}
 export function GET() {
-  return new Response(null, { status: 405, headers: { Allow: "POST" } })
+  return new Response(null, { status: 405, headers: { ...cors, Allow: "POST, OPTIONS" } })
 }
 export async function POST(request) {
-  const origin = request.headers.get("origin")
-  if (origin && origin !== "https://xmella.me" && origin !== new URL(request.url).origin)
-    return new Response(null, { status: 403 })
   const version = request.headers.get("mcp-protocol-version")
-  if (version && !versions.includes(version)) return new Response(null, { status: 400 })
+  if (version && !versions.includes(version)) return empty(400)
   if (!request.headers.get("content-type")?.includes("application/json"))
-    return new Response(null, { status: 415 })
+    return empty(415)
   const text = await request.text()
-  if (text.length > 65536) return new Response(null, { status: 413 })
+  if (text.length > 65536) return empty(413)
   const r = parse(text)
   return r
     ? Response.json(r, {
-        headers: { "Cache-Control": "no-store" },
+        headers: { ...cors, "Cache-Control": "no-store" },
         status: [-32700, -32600].includes(r.error?.code) ? 400 : 200,
       })
-    : new Response(null, { status: 202 })
+    : empty(202)
 }
