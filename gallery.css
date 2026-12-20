@@ -448,12 +448,28 @@ nav {
   background: linear-gradient(115deg, #07353a, #00786e, #10ab90);
 }
 .signal {
-  background: linear-gradient(110deg, #481254, #ac2363 68%, #f38961);
+  background: #091e18;
 }
-.art .pulse {
-  right: -2%;
-  height: 123%;
-  top: -11%;
+.signal .art {
+  mask-image: none;
+}
+.signal .art .eola {
+  left: 17%;
+  background-image: url("./407-sunrise.webp");
+  mask-image: linear-gradient(90deg, transparent 0%, #0003 38%, black 74%);
+}
+[data-night="true"] .signal .eola {
+  background-image: url("./407-eola.webp");
+}
+.signal h2 {
+  width: 65%;
+}
+.signal h2 img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 5px #05181199);
 }
 footer {
   position: relative;

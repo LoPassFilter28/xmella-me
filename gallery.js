@@ -19,12 +19,6 @@ q(".seeds").innerHTML = many(328, (i) => {
 })
 q(".marine").innerHTML =
   `<g stroke="#97ffe3" stroke-width=".55" opacity=".79">${many(6, (i) => `<circle cx="70" cy="70" r="${34 + i * i * 0.8}"/>`)}${many(48, (i) => `<path d="M${polar((i * Math.PI) / 24, 38)}L${polar((i * Math.PI) / 24, i % 4 ? 41 : 48)}"/>`)}</g><g transform="rotate(21 70 70)">${many(8, (i) => `<g transform="rotate(${i * 45} 70 70)"><path fill="#ffe2a5" d="M70 70 63 65 70 ${i % 2 ? 44 : 14}Z"/><path fill="#afa779" d="M70 70 77 65 70 ${i % 2 ? 44 : 14}Z"/></g>`)}</g><circle cx="70" cy="70" r="6" fill="#143e47" stroke="#ffe6a6"/>`
-q(".pulse").innerHTML =
-  many(
-    35,
-    (i) =>
-      `<ellipse cx="70" cy="70" rx="56" ry="${18 + i * 0.46}" transform="rotate(${i * 4.8} 70 70)" fill="none" stroke="hsl(${22 + i * 6} 100% 78%)" stroke-width=".82"/>`,
-  ) + `<circle cx="70" cy="70" r="9" fill="#ffe9c9"/>`
 let anim = [],
   open = true
 function menu(show, initial = false) {
