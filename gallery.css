@@ -68,6 +68,7 @@ main {
   max-width: 1560px;
   padding: 0 clamp(26px, 4.7vw, 84px);
   margin: auto;
+  overflow: clip;
 }
 a,
 button,
@@ -109,7 +110,7 @@ h1 span {
 .actions {
   gap: 9px;
 }
-button {
+button:not(.card) {
   height: 46px;
   justify-content: center;
   border: 1px solid var(--hair);
@@ -121,7 +122,7 @@ button {
   letter-spacing: -0.025em;
   box-shadow: 0 4px 10px #0001;
 }
-button:active {
+button:not(.card):active {
   scale: 0.97;
 }
 #lights {
@@ -213,8 +214,9 @@ figure:before {
   width: 158%;
   height: 134%;
   z-index: -1;
-
   pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, #000 14%, #000 83%, transparent);
 }
 [data-night="true"] #pillar {
   display: block;
@@ -258,20 +260,77 @@ picture:nth-child(2) {
   filter: sepia(0.16) brightness(1.09);
 }
 nav {
+  position: relative;
+  padding-block: 24px;
+}
+.grid-stage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.65svh, 42px) clamp(16px, 1.5vw, 26px);
-  padding-block: 24px;
-  position: relative;
+  gap: clamp(18px, 2.9svh, 42px) clamp(16px, 1.5vw, 26px);
+  width: 100%;
+}
+.grid-stage[hidden] {
+  display: none;
+}
+.subgrid-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 2px 4px 6px;
+}
+.back-pill {
+  height: 40px !important;
+  padding: 0 18px 0 14px !important;
+  gap: 9px !important;
+  font-size: 14px !important;
+  background: var(--glass);
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+}
+.back-pill svg {
+  width: 16px;
+}
+.subgrid-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    500 clamp(22px, 1.9vw, 30px) / 1 Cormorant,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.mini-flag {
+  display: inline-flex;
+  width: 28px;
+  height: 19px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+  border: 1px solid var(--hair);
+}
+.mini-flag svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
 }
 .card {
   align-items: center;
+  justify-content: flex-start;
+  text-align: left;
   isolation: isolate;
   position: relative;
   display: flex;
   min-width: 0;
-  min-height: clamp(109px, min(11.1vw, 16svh), 171px);
+  width: 100%;
+  min-height: clamp(114px, min(11.6vw, 17svh), 178px);
   border-radius: 500px;
+  border: 0;
+  font: inherit;
   background: var(--tone);
   color: white;
   padding: 0 12%;
@@ -307,12 +366,47 @@ nav {
   margin: 0;
   text-shadow: 0 1px 7px #06002350;
 }
+.card-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  z-index: 1;
+}
+.pill-count {
+  display: inline-flex;
+  align-items: center;
+  font:
+    600 10.5px / 1 DM,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff8ea;
+  backdrop-filter: blur(4px);
+}
 .arrow {
   position: absolute;
-  width: 18px;
   right: 11%;
   top: 18%;
   filter: drop-shadow(0 1px 3px #000a);
+  padding: 4px;
+  width: 23px;
+  color: white;
+  border-radius: 50%;
+  background: #16132370;
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: 2;
+}
+.card:focus-visible .arrow,
+.card:hover .arrow {
+  opacity: 1;
 }
 .art {
   position: absolute;
@@ -343,23 +437,130 @@ nav {
   background-image: url("./living-library/assets/orbit.webp");
   background-position: 25% 50% !important;
 }
+
+/* That's Dominican sculptural flag pill */
+.dominican {
+  background: #002d62;
+  padding-inline: 11%;
+}
+.dominican em {
+  font:
+    italic 0.94em Georgia,
+    serif;
+  color: #ffe7b8;
+  letter-spacing: -0.05em;
+}
+.dominican h2 {
+  text-shadow:
+    0 2px 12px rgba(2, 12, 34, 0.92),
+    0 1px 3px rgba(0, 0, 0, 0.85);
+}
+.dominican .art .dr-flag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  right: auto;
+  top: auto;
+  stroke: none;
+}
+
+/* Sound of Discrete Math pill */
+.discrete {
+  background: radial-gradient(circle at 82% 48%, #5e2214 0%, #1d1412 52%, #0e0e0d 100%);
+}
+.discrete em {
+  font:
+    italic 0.96em Georgia,
+    serif;
+  color: #ff9c6e;
+  letter-spacing: -0.04em;
+}
+.discrete .pill-count {
+  background: rgba(255, 112, 64, 0.16);
+  border-color: rgba(255, 134, 86, 0.45);
+  color: #ffd7c2;
+}
+.art .lattice {
+  height: 132%;
+  top: -16%;
+  right: -2%;
+  width: auto;
+}
+
+/* DR in the American Press: Walnut Plate + Cream Lockup + Gold Diamond + Hispaniola Relief (matching xmella.me/us-dr/) */
 .press {
-  background: linear-gradient(112deg, #7b1d29, #d94835 75%, #eb7053);
+  background: radial-gradient(120% 95% at 50% 42%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.24) 100%), #4a2e20;
+  color: #f7f1e3;
+  padding: 0 9% 0 11%;
+}
+.press .art .press-frame {
+  position: absolute;
+  inset: 8px 10px;
+  border: 1px solid rgba(247, 241, 227, 0.34);
+  border-radius: 500px;
+  mask-image: none;
+  pointer-events: none;
+}
+.press .art .press-island {
+  position: absolute;
+  inset: 6% 4% 6% 44%;
+  background-image: url("./us-dr/assets/dr-relief-isolated.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right center;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 24%, black 55%);
+  filter: drop-shadow(0 6px 14px rgba(18, 9, 3, 0.55));
+}
+.press-lockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 66%;
 }
 .press h2 {
-  font-size: clamp(21px, 1.88vw, 31px);
-  line-height: 1.04;
+  font-size: clamp(20px, 1.78vw, 29px);
+  line-height: 1.02;
+  color: #f7f1e3;
+  text-shadow: 0 2px 10px rgba(26, 13, 5, 0.72);
 }
-.art .paper {
-  transform: rotate(17deg);
-  inset: -10% -4% -30% 62%;
-  background-image: linear-gradient(90deg, #ac3727bb, transparent 52%), url("./press-card.webp");
-  mask-image: none;
-  box-shadow:
-    -5px 2px #fac08467,
-    -11px 8px #6e232974;
-  background-position: 50% 4%;
+.press-div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 112px;
+  margin: 6px 0 4px;
 }
+.press-div .pdl {
+  flex: 1;
+  height: 1.25px;
+  background: #c99b40;
+  display: block;
+}
+.press-div b {
+  color: #c99b40;
+  font-size: 8px;
+  line-height: 1;
+}
+.press-sub {
+  font:
+    600 10px / 1.1 DM,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6d6b8;
+  text-shadow: 0 1px 6px rgba(26, 13, 5, 0.7);
+}
+.press .arrow {
+  background: rgba(42, 22, 11, 0.78);
+  color: #f7f1e3;
+  border: 1px solid rgba(201, 155, 64, 0.5);
+}
+
 .books {
   background: linear-gradient(120deg, #421028, #85203c 65%, #cf7440);
 }
@@ -494,7 +695,7 @@ summary:after {
   content: " +";
 }
 details[open] summary:after {
-  content: " −";
+  content: " -";
 }
 details div {
   padding-bottom: 12px;
@@ -515,7 +716,7 @@ footer a {
   .card:hover .art {
     transform: scale(1.08);
   }
-  button:hover {
+  button:not(.card):hover {
     box-shadow: 0 0 0 2px var(--hair);
   }
 }
@@ -539,9 +740,9 @@ footer a {
     font-size: clamp(23px, 2.74vw, 32px);
   }
   .press h2 {
-    font-size: 2.03vw;
+    font-size: clamp(18px, 2vw, 25px);
   }
-  .art svg {
+  .art svg:not(.dr-flag) {
     max-width: 66%;
   }
 }
@@ -563,16 +764,18 @@ footer a {
   }
   nav {
     width: min(680px, 100%);
+  }
+  .grid-stage {
     gap: 17px 14px;
   }
   .card {
-    min-height: clamp(86px, 15.5vw, 130px);
+    min-height: clamp(92px, 16vw, 134px);
   }
   .card h2 {
     font-size: clamp(21px, 4vw, 32px);
   }
   .press h2 {
-    font-size: clamp(16px, 3.2vw, 25px);
+    font-size: clamp(16px, 3vw, 24px);
   }
   main.folded nav {
     display: none;
@@ -598,7 +801,7 @@ footer a {
   .actions {
     gap: 6px;
   }
-  button {
+  button:not(.card) {
     height: 44px;
     font-size: 14px;
   }
@@ -614,22 +817,35 @@ footer a {
   }
   nav {
     padding-block: 16px 20px;
+  }
+  .grid-stage {
     gap: 15px 11px;
   }
   .card {
     padding-inline: 10% 6%;
-    min-height: clamp(74px, 21vw, 112px);
+    min-height: clamp(78px, 22vw, 114px);
   }
   .card h2 {
-    font-size: clamp(18px, 5.25vw, 27px);
+    font-size: clamp(18px, 5vw, 27px);
   }
   .press h2 {
-    font-size: clamp(15px, 4.14vw, 20px);
+    font-size: clamp(14px, 3.8vw, 19px);
+  }
+  .press-div {
+    width: 74px;
+    margin: 4px 0 3px;
+  }
+  .press-sub {
+    font-size: 8.5px;
+  }
+  .pill-count {
+    font-size: 9px;
+    padding: 3px 7px;
   }
   .arrow {
-    width: 13px;
-    right: 14%;
-    top: 17%;
+    width: 18px;
+    right: 12%;
+    top: 16%;
   }
   .shelf b {
     border-radius: 1px;
@@ -637,14 +853,14 @@ footer a {
   .art .seeds {
     max-width: 59%;
   }
-  .art .paper {
-    left: 67%;
-  }
   .art .tower {
     left: 32%;
   }
-  .art {
+  .art:not(.dominican .art) {
     mask-image: linear-gradient(90deg, transparent 12%, #0008 49%, black 72%);
+  }
+  .press .art {
+    mask-image: none;
   }
   footer {
     min-height: 46px;
@@ -664,7 +880,7 @@ footer a {
     padding-inline: 12px;
   }
   .press h2 {
-    font-size: 14px;
+    font-size: 13px;
   }
   .card h2 {
     letter-spacing: -0.055em;
@@ -681,35 +897,11 @@ footer a {
     transform: none !important;
   }
 }
-#pillar {
-  mix-blend-mode: screen;
-
-}
-main {
-  overflow: clip;
-}
-#pillar {
-  mask-image: linear-gradient(transparent, #000 14%, #000 83%, transparent);
-}
-.arrow {
-  padding: 4px;
-  width: 23px;
-  color: white;
-  border-radius: 50%;
-  background: #16132370;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.card:focus-visible .arrow,
-.card:hover .arrow {
-  opacity: 1;
-}
 @media (hover: none) {
   .arrow {
     display: none;
   }
 }
-
 @media (max-width: 900px) and (orientation: landscape) {
   .installation {
     display: grid;
@@ -721,32 +913,62 @@ main {
     max-height: 43vw;
   }
   .card {
-    min-height: clamp(70px, 11vw, 105px);
+    min-height: clamp(72px, 11vw, 108px);
   }
   .card h2 {
     font-size: 3vw;
   }
   .press h2 {
-    font-size: 2.3vw;
+    font-size: 2.2vw;
   }
   main.folded .installation {
     display: flex;
   }
-  nav {
+  .grid-stage {
     gap: 14px 12px;
   }
 }
-
 @media (min-width: 510px) and (max-width: 1000px) and (max-height: 510px) and (orientation: landscape) {
-  main {padding-inline:max(3vw, env(safe-area-inset-left)) max(3vw,env(safe-area-inset-right))}
-  header {height:60px}
-  .installation {display:grid;grid-template-columns:31% 67%;gap:2%}
-  .bust {width:auto;min-width:0;height:100%}
-  figure {height:min(36vw,77svh);min-height:0}
-  nav {padding:8px 0;gap:12px}
-  .card {min-height:clamp(54px,calc((100svh - 120px)/4),88px);transform:rotate(calc(var(--tilt) * .55))}
-  .card h2 {font-size:clamp(17px,2.5vw,24px)}
-  .press h2 {font-size:clamp(14px,2.12vw,20px)}
-  .shelf b {max-width:17px}
-  footer {min-height:38px}
+  main {
+    padding-inline: max(3vw, env(safe-area-inset-left)) max(3vw, env(safe-area-inset-right));
+  }
+  header {
+    height: 60px;
+  }
+  .installation {
+    display: grid;
+    grid-template-columns: 31% 67%;
+    gap: 2%;
+  }
+  .bust {
+    width: auto;
+    min-width: 0;
+    height: 100%;
+  }
+  figure {
+    height: min(36vw, 77svh);
+    min-height: 0;
+  }
+  nav {
+    padding: 8px 0;
+  }
+  .grid-stage {
+    gap: 12px;
+  }
+  .card {
+    min-height: clamp(58px, calc((100svh - 120px) / 3.5), 92px);
+    transform: rotate(calc(var(--tilt) * 0.55));
+  }
+  .card h2 {
+    font-size: clamp(17px, 2.5vw, 24px);
+  }
+  .press h2 {
+    font-size: clamp(14px, 2vw, 20px);
+  }
+  .shelf b {
+    max-width: 17px;
+  }
+  footer {
+    min-height: 38px;
+  }
 }

@@ -17,9 +17,9 @@
         )
       } catch {}
     </script>
-    <link rel="stylesheet" href="./gallery.css?v=407" />
+    <link rel="stylesheet" href="./gallery.css?v=408" />
     <script src="./project-pixels.js" defer></script>
-    <script src="./gallery.js?v=407" defer></script>
+    <script src="./gallery.js?v=408" defer></script>
   </head>
   <body>
     <main>
@@ -69,88 +69,192 @@
           </div>
         </figure>
         <nav id="collection" aria-label="Collections and projects">
-          <a
-            class="card library"
-            href="./living-library/"
-            style="--tone: #265884; --tilt: -4deg; --i: 0"
-            data-color="#265884"
-          >
-            <span class="art" aria-hidden="true"><i class="orbit"></i></span>
-            <h2>Living<br /><em>Library</em></h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card press"
-            href="./us-dr/"
-            style="--tone: #c04737; --tilt: 3deg; --i: 1"
-            data-color="#c04737"
-          >
-            <span class="art" aria-hidden="true"><i class="paper"></i></span>
-            <h2>DR in the<br />American Press</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card books"
-            href="./books/"
-            style="--tone: #b34a59; --tilt: 3deg; --i: 2"
-            data-color="#b34a59"
-          >
-            <span class="art" aria-hidden="true"
-              ><i class="shelf"><b></b><b></b><b></b><b></b><b></b></i
-            ></span>
-            <h2>Books</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card math"
-            href="./math/"
-            style="--tone: #2864dc; --tilt: -3deg; --i: 3"
-            data-color="#2864dc"
-          >
-            <span class="art" aria-hidden="true"><svg class="seeds" viewBox="0 0 140 140"></svg></span>
-            <h2>Math<br />Visualizer</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card design"
-            href="./divino/"
-            style="--tone: #8445f4; --tilt: -3deg; --i: 4"
-            data-color="#8445f4"
-          >
-            <span class="art" aria-hidden="true"><i class="ribbon"></i></span>
-            <h2>Divino</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card fort"
-            href="./ozama/"
-            style="--tone: #a7571b; --tilt: 4deg; --i: 5"
-            data-color="#a7571b"
-          >
-            <span class="art" aria-hidden="true"><i class="tower"></i></span>
-            <h2>Fortaleza<br />Ozama</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card tito"
-            href="./tito-mella/"
-            style="--tone: #098174; --tilt: 4deg; --i: 6"
-            data-color="#098174"
-          >
-            <span class="art" aria-hidden="true"><svg class="marine" viewBox="0 0 140 140"></svg></span>
-            <h2>Tito Mella</h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
-          <a
-            class="card signal"
-            href="https://407.fyi/"
-            style="--tone: #123626; --tilt: -4deg; --i: 7"
-            data-color="#ffce79"
-          >
-            <span class="art" aria-hidden="true"><i class="eola"></i></span>
-            <h2><img src="./407-logo.webp" alt="407.fyi" /></h2>
-            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
-          </a>
+          <div class="grid-stage" id="primary-grid">
+            <a
+              class="card library"
+              href="./living-library/"
+              style="--tone: #265884; --tilt: -3.5deg; --i: 0"
+              data-color="#265884"
+            >
+              <span class="art" aria-hidden="true"><i class="orbit"></i></span>
+              <h2>Living<br /><em>Library</em></h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card signal"
+              href="https://407.fyi/"
+              style="--tone: #123626; --tilt: 3deg; --i: 1"
+              data-color="#ffce79"
+            >
+              <span class="art" aria-hidden="true"><i class="eola"></i></span>
+              <h2><img src="./407-logo.webp" alt="407.fyi" /></h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <button
+              type="button"
+              class="card dominican"
+              id="open-dominican"
+              aria-expanded="false"
+              aria-controls="dominican-grid"
+              style="--tone: #002d62; --tilt: 3deg; --i: 2"
+            >
+              <span class="art" aria-hidden="true">
+                <svg class="dr-flag" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="dr-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#002350" />
+                      <stop offset="55%" stop-color="#002d62" />
+                      <stop offset="100%" stop-color="#0a468c" />
+                    </linearGradient>
+                    <linearGradient id="dr-red" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a80d1f" />
+                      <stop offset="55%" stop-color="#ce1126" />
+                      <stop offset="100%" stop-color="#e32b3e" />
+                    </linearGradient>
+                    <linearGradient id="dr-wave" x1="0%" y1="0%" x2="100%" y2="14%">
+                      <stop offset="0%" stop-color="#01122c" stop-opacity="0.72" />
+                      <stop offset="36%" stop-color="#01122c" stop-opacity="0.44" />
+                      <stop offset="56%" stop-color="#ffffff" stop-opacity="0.16" />
+                      <stop offset="74%" stop-color="#000000" stop-opacity="0.12" />
+                      <stop offset="88%" stop-color="#ffffff" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="320" height="160" fill="#f7f4ec" />
+                  <rect x="0" y="0" width="194" height="67" fill="url(#dr-blue)" />
+                  <rect x="220" y="0" width="100" height="67" fill="url(#dr-red)" />
+                  <rect x="0" y="93" width="194" height="67" fill="url(#dr-red)" />
+                  <rect x="220" y="93" width="100" height="67" fill="url(#dr-blue)" />
+                  <rect x="194" y="0" width="26" height="160" fill="#fbf8f1" />
+                  <rect x="0" y="67" width="320" height="26" fill="#fbf8f1" />
+                  <g transform="translate(207 80)">
+                    <circle r="21.5" fill="#fbf8f1" stroke="#c99b40" stroke-width="1.2" opacity="0.96" />
+                    <path d="M-12 10C-18 3-17-9-9-14" fill="none" stroke="#3c7a47" stroke-width="2.1" stroke-linecap="round" />
+                    <path d="M12 10C18 3 17-9 9-14" fill="none" stroke="#5d8a44" stroke-width="2.1" stroke-linecap="round" />
+                    <path d="M-8-9H8V1C8 7.5 4.2 11.2 0 13.5C-4.2 11.2-8 7.5-8 1Z" fill="#fff" stroke="#c99b40" stroke-width="1.25" />
+                    <path d="M-6.4-7.4H-1.1V-0.9H-6.4Z" fill="#002d62" />
+                    <path d="M1.1-7.4H6.4V-0.9H1.1Z" fill="#ce1126" />
+                    <path d="M-6.4 1.1H-1.1V7.1C-4 5.9-6.4 3.6-6.4 1.1Z" fill="#ce1126" />
+                    <path d="M1.1 1.1H6.4C6.4 3.6 4 5.9 1.1 7.1Z" fill="#002d62" />
+                    <path d="M-0.9-14.2H0.9V-9.2H-0.9ZM-3.1-12.1H3.1V-10.5H-3.1Z" fill="#d5a646" />
+                    <path d="M-11.5-15.4Q0-20.2 11.5-15.4" fill="none" stroke="#002d62" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M-10.5 14.4Q0 18.8 10.5 14.4" fill="none" stroke="#ce1126" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+                  <rect width="320" height="160" fill="url(#dr-wave)" />
+                </svg>
+              </span>
+              <div class="card-stack">
+                <h2>That's<br /><em>Dominican</em></h2>
+                <span class="pill-count">4 archives</span>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </button>
+            <a
+              class="card discrete"
+              href="./discrete/"
+              style="--tone: #ff7040; --tilt: -3deg; --i: 3"
+              data-color="#ff7040"
+            >
+              <span class="art" aria-hidden="true"><svg class="lattice" viewBox="0 0 180 140"></svg></span>
+              <div class="card-stack">
+                <h2>Discrete<br /><em>Math</em></h2>
+                <span class="pill-count">32 dub patches</span>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card math"
+              href="./math/"
+              style="--tone: #2864dc; --tilt: -3deg; --i: 4"
+              data-color="#2864dc"
+            >
+              <span class="art" aria-hidden="true"><svg class="seeds" viewBox="0 0 140 140"></svg></span>
+              <h2>Math<br />Visualizer</h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card design"
+              href="./divino/"
+              style="--tone: #8445f4; --tilt: 3.5deg; --i: 5"
+              data-color="#8445f4"
+            >
+              <span class="art" aria-hidden="true"><i class="ribbon"></i></span>
+              <h2>Divino</h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+          </div>
+
+          <div class="grid-stage dominican-stage" id="dominican-grid" hidden>
+            <div class="subgrid-head">
+              <button type="button" id="close-dominican" class="back-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                <span>All Projects</span>
+              </button>
+              <div class="subgrid-title">
+                <span class="mini-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 16">
+                    <rect width="24" height="16" fill="#fff" />
+                    <rect width="10.2" height="6.8" fill="#002d62" />
+                    <rect x="13.8" width="10.2" height="6.8" fill="#ce1126" />
+                    <rect y="9.2" width="10.2" height="6.8" fill="#ce1126" />
+                    <rect x="13.8" y="9.2" width="10.2" height="6.8" fill="#002d62" />
+                    <circle cx="12" cy="8" r="1.7" fill="#c99b40" />
+                  </svg>
+                </span>
+                <span>That's Dominican</span>
+              </div>
+            </div>
+
+            <a
+              class="card press"
+              href="./us-dr/"
+              style="--tone: #4a2e20; --tilt: -3deg; --i: 0"
+              data-color="#4a2e20"
+            >
+              <span class="art" aria-hidden="true">
+                <i class="press-frame"></i>
+                <i class="press-island"></i>
+              </span>
+              <div class="press-lockup">
+                <h2>DR in the<br />American Press</h2>
+                <span class="press-div" aria-hidden="true"><i class="pdl"></i><b>&#9670;</b><i class="pdl"></i></span>
+                <span class="press-sub">1820-1984 Archive</span>
+              </div>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card books"
+              href="./books/"
+              style="--tone: #b34a59; --tilt: 3deg; --i: 1"
+              data-color="#b34a59"
+            >
+              <span class="art" aria-hidden="true"
+                ><i class="shelf"><b></b><b></b><b></b><b></b><b></b></i
+              ></span>
+              <h2>Books</h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card fort"
+              href="./ozama/"
+              style="--tone: #a7571b; --tilt: 3.5deg; --i: 2"
+              data-color="#a7571b"
+            >
+              <span class="art" aria-hidden="true"><i class="tower"></i></span>
+              <h2>Fortaleza<br />Ozama</h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+            <a
+              class="card tito"
+              href="./tito-mella/"
+              style="--tone: #098174; --tilt: -3.5deg; --i: 3"
+              data-color="#098174"
+            >
+              <span class="art" aria-hidden="true"><svg class="marine" viewBox="0 0 140 140"></svg></span>
+              <h2>Tito Mella</h2>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </a>
+          </div>
         </nav>
       </div>
       <footer>

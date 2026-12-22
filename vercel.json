@@ -40,6 +40,13 @@
       "dest": "/api/design-lab"
     },
     {
+      "src": "/discrete",
+      "status": 308,
+      "headers": {
+        "Location": "/discrete/"
+      }
+    },
+    {
       "src": "/ozama",
       "status": 308,
       "headers": {
