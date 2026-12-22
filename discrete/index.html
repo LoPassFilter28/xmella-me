@@ -6,12 +6,13 @@
     <meta name="theme-color" content="#0b0b0a" />
     <meta
       name="description"
-      content="Sound of Discrete Math - 32 deep house and dub techno Web Audio patches plus the 7-chapter Cardinality set built from Discrete Mathematics modules."
+      content="Play the sounds of sets, graphs and logic. Shape a synth patch, then watch it animate the Discrete Math Visualizer."
     />
-    <title>Sound of Discrete Math - Deep House &amp; Dub Techno | xMella.me</title>
+    <title>Discrete Math · Sound Lab | xMella.me</title>
+    <link rel="icon" href="../assets/index-mark.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://xmella.me/discrete/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sound of Discrete Math - Deep House &amp; Dub Techno" />
+    <meta property="og:title" content="Discrete Math · Sound Lab &amp; Visualizer" />
     <meta
       property="og:description"
       content="32 procedural 48 kHz Web Audio patches and the 7-chapter Cardinality set mapped from Discrete Mathematics."
@@ -42,15 +43,16 @@
             '}';
           document.head.append(s);
           const a = document.createElement('script');
-          a.src = '/project-pixels.js';
+          a.src = '/project-pixels.js?v=studio-1';
           a.onerror = () => s.remove();
           document.head.append(a);
           setTimeout(() => s.remove(), 2600);
         }
       } catch {}
     </script>
-    <script type="module" crossorigin src="./assets/index-DgY3SiCk.js"></script>
+    <script type="module" crossorigin src="./studio.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-uyzWjquA.css">
+    <link rel="stylesheet" href="./studio.css" />
   </head>
   <body>
     <div id="root"></div>

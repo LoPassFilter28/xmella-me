@@ -3,7 +3,7 @@
   const reduced = matchMedia("(prefers-reduced-motion:reduce)")
   const overlay = document.createElement("canvas"),
     ctx = overlay.getContext("2d")
-  const half = 1250,
+  const half = 470,
     storage = "xm-pixel-pass"
   let frame = 0,
     wait = 0,

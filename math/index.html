@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0C0C0E" />
-  <meta name="description" content="Math Visualizer — The Hidden Code: 3-minute audio-reactive hardware explainer from sunflowers to RSA encryption." />
+  <meta name="description" content="Set The Hidden Code to a sound from the Discrete Math lab. Explore the mathematics of sunflowers, bridges, patterns and more." />
   <link rel="icon" href="../assets/index-mark.svg" type="image/svg+xml" />
-  <title>Math Visualizer — The Hidden Code // xMella.me</title>
+  <title>Discrete Math · Visualizer | xMella.me</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Space+Mono:wght@400;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
@@ -777,152 +777,159 @@
       }
     }
   </style>
-<script>try{const p=JSON.parse(sessionStorage.getItem("xm-pixel-pass"));if(p&&p.path===location.pathname&&p.until>Date.now()&&/^#[0-9a-f]{6}$/i.test(p.color)&&!matchMedia("(prefers-reduced-motion:reduce)").matches){window.xmIncoming=p;const s=document.createElement("style");s.id="xm-cover";s.textContent="html:after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:"+p.color+"}";document.head.append(s);const a=document.createElement("script");a.src="/project-pixels.js";a.onerror=()=>s.remove();document.head.append(a);setTimeout(()=>s.remove(),2600)}}catch{}</script></head>
+  <link rel="stylesheet" href="../discrete/studio.css" />
+  <link rel="stylesheet" href="./film.css" />
+<script>try{const p=JSON.parse(sessionStorage.getItem("xm-pixel-pass"));if(p&&p.path===location.pathname&&p.until>Date.now()&&/^#[0-9a-f]{6}$/i.test(p.color)&&!matchMedia("(prefers-reduced-motion:reduce)").matches){window.xmIncoming=p;const s=document.createElement("style");s.id="xm-cover";s.textContent="html:after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:"+p.color+"}";document.head.append(s);const a=document.createElement("script");a.src="/project-pixels.js?v=studio-1";a.onerror=()=>s.remove();document.head.append(a);setTimeout(()=>s.remove(),2600)}}catch{}</script></head>
 <body>
-  <main class="chassis">
-    <!-- TOP HARDWARE NAMEPLATE STRIP -->
-    <header class="rack-header">
-      <div class="model-block">
-        <div class="model-meta mono-label">
-          <a class="back-home" href="../">&lt;- XMELLA.ME</a>
-          <span>|</span>
-          <span id="hdrAct">ACT 01 // NATURE’S BLUEPRINT</span>
-          <span>|</span>
-          <span id="hdrClip">CLIP_01 [00:00–00:15]</span>
-        </div>
-        <h1 class="model-title">THE HIDDEN CODE <span class="accent">//</span> MK-II</h1>
-      </div>
-
+  <header class="film-head">
+    <div class="wrap top">
+      <studio-nav></studio-nav>
       <div class="header-telemetry mono-label">
-        <span class="led-group">
-          <span class="led" data-lit="fg" aria-hidden="true"></span>
-          <span>PWR</span>
-        </span>
-        <span class="led-group">
-          <span id="ledFft" class="led" data-on="false" aria-hidden="true"></span>
-          <span>FFT 2048</span>
-        </span>
-        <span class="led-group">
-          <span id="ledBeatTop" class="led" data-on="false" aria-hidden="true"></span>
-          <span>BEAT</span>
-        </span>
-        <span id="hdrClock" class="tabular">00:00.00 / 03:00.00</span>
+        <span class="led-group"><span id="ledFft" class="led" data-on="false" aria-hidden="true"></span>Audio</span>
+        <span class="led-group"><span id="ledBeatTop" class="led" data-on="false" aria-hidden="true"></span>Beat</span>
+        <span id="hdrClock" class="tabular"></span>
       </div>
-    </header>
-
-    <!-- SINGLE VISUAL ANCHOR: 16:9 HARDWARE OSCILLOSCOPE CINEMA VIEWPORT -->
-    <section class="viewport-bay" id="viewportBay" aria-label="Primary 16:9 visual canvas">
-      <canvas id="cinemaCanvas" width="1920" height="1080"></canvas>
-      <div id="fsCaption" class="fs-caption" data-visible="false"></div>
-    </section>
-
-    <!-- SUBORDINATE HARDWARE CONTROL RACK -->
-    <section class="rack-unit" aria-label="Transport and FFT analysis controls">
-      <!-- Synced Script Caption Strip -->
-      <div id="captionRow" class="rack-row caption-bar">
-        <span id="captionCueId" class="mono-label caption-tag">VO [00:01]</span>
-        <p id="captionCopy" class="caption-copy" aria-live="polite">
-          Look closely at a sunflower, a pinecone, or the curve of a shell, and you’ll see the same numbers repeating: 1, 1, 2, 3, 5, 8, 13.
-        </p>
+    </div>
+  </header>
+  <main class="chassis">
+    <div class="rack-header">
+      <h1 class="model-title">The Hidden <em>Code</em></h1>
+      <div class="model-meta mono-label">
+        <span id="hdrAct"></span>
       </div>
+    </div>
+    <div class="viewing">
+      <!-- SINGLE VISUAL ANCHOR: 16:9 HARDWARE OSCILLOSCOPE CINEMA VIEWPORT -->
+      <section class="viewport-bay" id="viewportBay" aria-label="The Hidden Code animation">
+        <canvas id="cinemaCanvas" width="1920" height="1080"></canvas>
+        <button id="startFilm" type="button">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+          Play film
+        </button>
+        <div id="fsCaption" class="fs-caption" data-visible="false"></div>
+      </section>
 
-      <!-- Precision 11-Segment Timeline Scrub Ruler -->
-      <div class="rack-row scrub-wrap">
-        <div class="scrub-header mono-label">
-          <span>
-            <span id="timeNow" class="scrub-time tabular">00:00.00</span>
-            <span> / </span>
-            <span id="timeDur" class="tabular">03:00.00</span>
-          </span>
-          <span id="clipLabel">01 // FIBONACCI &amp; GOLDEN RATIO</span>
-        </div>
-        <div id="scrubRail" class="scrub-rail" role="slider" tabindex="0"
-          aria-label="Timeline position" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
-          <div id="scrubFill" class="scrub-fill"></div>
-          <div id="scrubTicks" class="scrub-ticks"></div>
-        </div>
-      </div>
-
-      <!-- Transport Strip -->
-      <div class="rack-row control-grid">
-        <div class="btn-strip">
-          <button id="btnPrev" type="button" class="hw-btn mono-label" title="Previous clip (Left arrow)">|&lt;</button>
-          <button id="btnPlay" type="button" class="hw-btn mono-label" data-primary="true" title="Play / Pause (Space)">PAUSE</button>
-          <button id="btnNext" type="button" class="hw-btn mono-label" title="Next clip (Right arrow)">&gt;|</button>
-          <button id="btnReset" type="button" class="hw-btn mono-label" title="Reset to 00:00">RST</button>
+      <!-- SUBORDINATE HARDWARE CONTROL RACK -->
+      <section class="rack-unit" aria-label="Transport and FFT analysis controls">
+        <!-- Synced Script Caption Strip -->
+        <div id="captionRow" class="rack-row caption-bar">
+          <span id="captionCueId" class="mono-label caption-tag">VO [00:01]</span>
+          <p id="captionCopy" class="caption-copy" aria-live="polite">
+            Look closely at a sunflower, a pinecone, or the curve of a shell, and you’ll see the same numbers repeating: 1, 1, 2, 3, 5, 8, 13.
+          </p>
         </div>
 
-        <div class="btn-strip">
-          <button id="btnCC" type="button" class="hw-btn mono-label" data-active="true" title="Toggle captions (C)">CC:ON</button>
-          <select id="selSpeed" class="hw-select mono-label" aria-label="Playback speed">
-            <option value="0.75">0.75X</option>
-            <option value="1" selected>1.00X</option>
-            <option value="1.25">1.25X</option>
-            <option value="1.5">1.50X</option>
-          </select>
-          <button id="btnFs" type="button" class="hw-btn mono-label" title="Fullscreen (F)">FULL</button>
-        </div>
-
-        <div class="btn-strip">
-          <button id="btnExport" type="button" class="hw-btn mono-label" title="Capture live canvas + loaded audio to WebM">REC WEBM</button>
-        </div>
-      </div>
-
-      <!-- Real Audio File Ingestion + Live 3-Band FFT Telemetry -->
-      <div class="rack-row audio-rack">
-        <label id="audioDropzone" class="dropzone" data-drag="false" data-loaded="false">
-          <input id="audioFileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" />
-          <div class="dropzone-info">
-            <span id="dropTitle" class="mono-label dropzone-title">LOAD AUDIO TRACK (.MP3 / .WAV)</span>
-            <span id="dropSub" class="mono-label dropzone-sub">DROP FILE OR CLICK — DRIVES REAL 2048-PT FFT &amp; BEAT DETECTOR</span>
-          </div>
-          <span id="dropAction" class="hw-btn mono-label">BROWSE</span>
-        </label>
-
-        <div class="meter-bank mono-label" aria-label="Real-time FFT frequency band meters">
-          <div class="meter-col">
-            <div class="meter-head">
-              <span>SUB 20-120</span>
-              <span id="valSub" class="meter-val tabular">0.00</span>
-            </div>
-            <div class="meter-bar-bg">
-              <div id="barSub" class="meter-bar-fill" data-band="sub"></div>
-            </div>
-          </div>
-
-          <div class="meter-col">
-            <div class="meter-head">
-              <span>MID 250-2K</span>
-              <span id="valMid" class="meter-val tabular">0.00</span>
-            </div>
-            <div class="meter-bar-bg">
-              <div id="barMid" class="meter-bar-fill"></div>
-            </div>
-          </div>
-
-          <div class="meter-col">
-            <div class="meter-head">
-              <span>HI 4K-12K</span>
-              <span id="valHigh" class="meter-val tabular">0.00</span>
-            </div>
-            <div class="meter-bar-bg">
-              <div id="barHigh" class="meter-bar-fill"></div>
-            </div>
-          </div>
-
-          <div class="beat-box">
-            <span class="led-group">
-              <span id="ledBeat" class="led" data-on="false" aria-hidden="true"></span>
-              <span>TRIG</span>
+        <!-- Precision 11-Segment Timeline Scrub Ruler -->
+        <div class="rack-row scrub-wrap">
+          <div class="scrub-header mono-label">
+            <span>
+              <span id="timeNow" class="scrub-time tabular">00:00.00</span>
+              <span> / </span>
+              <span id="timeDur" class="tabular">03:00.00</span>
             </span>
-            <span id="valBpm" class="bpm-readout tabular">--- BPM</span>
+            <span id="clipLabel">01 // FIBONACCI &amp; GOLDEN RATIO</span>
+          </div>
+          <div id="scrubRail" class="scrub-rail" role="slider" tabindex="0"
+            aria-label="Timeline position" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
+            <div id="scrubFill" class="scrub-fill"></div>
+            <div id="scrubTicks" class="scrub-ticks"></div>
           </div>
         </div>
+
+        <!-- Transport Strip -->
+        <div class="rack-row control-grid">
+          <div class="btn-strip">
+            <button id="btnPrev" type="button" class="hw-btn mono-label" title="Previous clip (Left arrow)" aria-label="Previous scene"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 2h2v12H2zm12 0L5 8l9 6z"/></svg></button>
+            <button id="btnPlay" type="button" class="hw-btn mono-label" data-primary="true" title="Play / Pause (Space)">Play</button>
+            <button id="btnNext" type="button" class="hw-btn mono-label" title="Next clip (Right arrow)" aria-label="Next scene"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2h2v12h-2zM2 2l9 6-9 6z"/></svg></button>
+            <button id="btnReset" type="button" class="hw-btn mono-label" title="Reset to 00:00">Reset</button>
+          </div>
+
+          <div class="btn-strip">
+            <button id="btnCC" aria-label="Captions" type="button" class="hw-btn mono-label" data-active="true" title="Toggle captions (C)">CC:ON</button>
+            <select id="selSpeed" class="hw-select mono-label" aria-label="Playback speed">
+              <option value="0.75">0.75X</option>
+              <option value="1" selected>1.00X</option>
+              <option value="1.25">1.25X</option>
+              <option value="1.5">1.50X</option>
+            </select>
+            <button id="btnFs" aria-label="Fullscreen" type="button" class="hw-btn mono-label" title="Fullscreen (F)">Full</button>
+          </div>
+
+          <div class="btn-strip">
+            <button id="btnExport" type="button" class="hw-btn mono-label" title="Capture live canvas + loaded audio to WebM">REC WEBM</button>
+          </div>
+        </div>
+
+        <!-- Real Audio File Ingestion + Live 3-Band FFT Telemetry -->
+        <div class="rack-row audio-rack">
+          <label id="audioDropzone" class="dropzone" data-drag="false" data-loaded="false">
+            <input id="audioFileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" />
+            <div class="dropzone-info">
+              <span id="dropTitle" class="mono-label dropzone-title">Use your own music</span>
+              <span id="dropSub" class="mono-label dropzone-sub">Drop an MP3 or WAV here</span>
+            </div>
+            <span id="dropAction" class="hw-btn mono-label">Browse</span>
+          </label>
+
+          <div class="meter-bank mono-label" aria-label="Real-time FFT frequency band meters">
+            <div class="meter-col">
+              <div class="meter-head">
+                <span>SUB 20-120</span>
+                <span id="valSub" class="meter-val tabular">0.00</span>
+              </div>
+              <div class="meter-bar-bg">
+                <div id="barSub" class="meter-bar-fill" data-band="sub"></div>
+              </div>
+            </div>
+
+            <div class="meter-col">
+              <div class="meter-head">
+                <span>MID 250-2K</span>
+                <span id="valMid" class="meter-val tabular">0.00</span>
+              </div>
+              <div class="meter-bar-bg">
+                <div id="barMid" class="meter-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="meter-col">
+              <div class="meter-head">
+                <span>HI 4K-12K</span>
+                <span id="valHigh" class="meter-val tabular">0.00</span>
+              </div>
+              <div class="meter-bar-bg">
+                <div id="barHigh" class="meter-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="beat-box">
+              <span class="led-group">
+                <span id="ledBeat" class="led" data-on="false" aria-hidden="true"></span>
+                <span>Beat</span>
+              </span>
+              <span id="valBpm" class="bpm-readout tabular">--- BPM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="programme">
+      <div class="soundtrack">
+        <label for="patch" class="mono-label">Soundtrack</label>
+        <select id="patch" aria-describedby="track-hint">
+          <option value="">No sound</option>
+          <option value="local" disabled hidden>Local audio</option>
+        </select>
+        <span id="track-hint" role="status">Preparing sound…</span>
       </div>
-    </section>
+      <h2 class="mono-label">Scenes</h2>
+      <div id="scenes"></div>
+    </aside>
 
     <!-- SUBORDINATE HAIRLINE REFERENCE DRAWER -->
-    <section class="rack-unit" aria-label="Shot list, script, credits, and FFmpeg pipeline">
+    <section class="rack-unit resources" aria-label="Shot list, script, credits, and FFmpeg pipeline">
       <div class="drawer-tabs">
         <div class="drawer-tab-list" role="tablist">
           <button type="button" class="drawer-tab mono-label" data-tab="shots" data-active="true" role="tab">SHOTS [11]</button>
@@ -957,12 +964,14 @@
     </section>
 
     <footer class="rack-footer mono-label">
-      <span>KEYS: [SPACE] PLAY/PAUSE · [LEFT/RIGHT] CLIP · [C] CAPTIONS · [F] FULLSCREEN</span>
-      <span>MATTE HARDWARE ENGINE // FFT 2048 // EXP DECAY 0.88</span>
+      <span>Space to play or pause · Arrow keys to skip scenes · C for captions · F for fullscreen</span>
+
     </footer>
   </main>
 
-<script>
+<script type="module">
+import { initial, patches, renderSound, selectPatch } from "../discrete/studio.js"
+
 (() => {
   'use strict';
 
@@ -972,17 +981,17 @@
   const TOKENS = Object.freeze({
     canvas: Object.freeze({ width: 1920, height: 1080, totalDuration: 180.0 }),
     colors: Object.freeze({
-      chassis: '#0C0C0E',
+      chassis: '#0A1112',
       panel: '#141417',
       recessed: '#09090B',
       fg: '#F2F2F0',
       fgSoft: 'rgba(242, 242, 240, 0.72)',
       fgFaint: 'rgba(242, 242, 240, 0.14)',
-      muted: '#6E6E73',
+      muted: '#A09E96',
       mutedSoft: 'rgba(110, 110, 115, 0.36)',
-      hairline: '#26262A',
-      hairlineStrong: '#38383E',
-      signal: '#FF4D00',
+      hairline: '#1A292B',
+      hairlineStrong: '#435050',
+      signal: '#FF965D',
       signalSoft: 'rgba(255, 77, 0, 0.16)',
       signalMid: 'rgba(255, 77, 0, 0.55)',
       ledOff: '#242428'
@@ -1177,6 +1186,7 @@ ffmpeg -y \\
     }
 
     get isLoaded() { return this._loaded; }
+    get looping() { return this._audioEl.loop; }
     get fileName() { return this._fileName; }
     get bpm() { return this._bpm; }
     get sampleRate() { return this._ctx ? this._ctx.sampleRate : 0; }
@@ -1202,12 +1212,21 @@ ffmpeg -y \\
       }
     }
 
-    async loadFile(file) {
+    clear() {
+      this._cancelLoad?.();
+      this._audioEl.pause();
+      this._audioEl.removeAttribute('src');
+      this._audioEl.load();
+      if (this._objectUrl) URL.revokeObjectURL(this._objectUrl);
+      this._objectUrl = null;
+      this._loaded = false;
+      this._resetAnalysis();
+    }
+
+    async loadFile(file, loop = false) {
       if (!file) return false;
       this._ensureGraph();
-      if (this._objectUrl) {
-        URL.revokeObjectURL(this._objectUrl);
-      }
+      this._audioEl.loop = loop;
       this._objectUrl = URL.createObjectURL(file);
       this._fileName = file.name;
       this._loaded = false;
@@ -1224,7 +1243,9 @@ ffmpeg -y \\
           cleanup();
           reject(err);
         };
+        this._cancelLoad = () => onErr(new DOMException('Track changed', 'AbortError'));
         const cleanup = () => {
+          this._cancelLoad = null;
           this._audioEl.removeEventListener('loadedmetadata', onReady);
           this._audioEl.removeEventListener('error', onErr);
         };
@@ -1251,7 +1272,7 @@ ffmpeg -y \\
       if (this._ctx && this._ctx.state === 'suspended') {
         await this._ctx.resume();
       }
-      await this._audioEl.play().catch(() => {});
+      await this._audioEl.play();
     }
 
     pause() {
@@ -1261,7 +1282,7 @@ ffmpeg -y \\
 
     seek(sec) {
       if (!this._loaded) return;
-      const clamped = Math.max(0, Math.min(this._duration || 0, sec));
+      const clamped = this._audioEl.loop && this._duration ? sec % this._duration : Math.max(0, Math.min(this._duration || 0, sec));
       this._audioEl.currentTime = clamped;
       this._energyHistory.length = 0;
     }
@@ -1529,7 +1550,7 @@ ffmpeg -y \\
       const C = TOKENS.colors;
       const G = TOKENS.geom;
 
-      // Pure matte obsidian chassis fill (NO purple gradients, NO diffuse blooms)
+      // A muted grid keeps fine geometry legible behind the scene.
       ctx.fillStyle = C.chassis;
       ctx.fillRect(0, 0, W, H);
 
@@ -1709,7 +1730,7 @@ ffmpeg -y \\
      * CLIP 01 (0:00 - 0:15): Sunflower Phyllotaxis + Contiguous Golden Spiral
      * ----------------------------------------------------------------------- */
     _clip01(ctx, t, rx) {
-      const lt = clamp(t, 0, 15);
+      const lt = rx.poster ? 5 : clamp(t, 0, 15);
       const { W, H } = this;
       const C = TOKENS.colors;
       const F = TOKENS.fonts;
@@ -1724,7 +1745,7 @@ ffmpeg -y \\
         ctx.save();
         const cx = lerp(W * 0.35, W * 0.27, morph);
         const cy = H * 0.51;
-        const bloom = easeOutCubic(invLerp(0.15, 3.6, lt));
+        const bloom = 0.68 + 0.32 * easeOutCubic(invLerp(0.15, 3.6, lt));
         const kick = 1 + rx.sub * 0.065 + rx.beat * 0.03;
         ctx.translate(cx, cy);
         ctx.scale(kick, kick);
@@ -1738,6 +1759,10 @@ ffmpeg -y \\
         ctx.lineWidth = G.bwThin;
         ctx.stroke();
 
+        const rays = ctx.createRadialGradient(0, 0, 240*bloom, 0, 0, 398*bloom);
+        rays.addColorStop(0, '#f0944866');
+        rays.addColorStop(.62, '#ed9d4b33');
+        rays.addColorStop(1, '#f1ac5b07');
         const petalCount = 34;
         for (let p = 0; p < petalCount; p++) {
           ctx.save();
@@ -1749,9 +1774,9 @@ ffmpeg -y \\
           ctx.lineTo(rOut, 0);
           ctx.lineTo(rIn, 12 * bloom);
           ctx.closePath();
-          ctx.fillStyle = p % 2 === 0 ? C.panel : C.recessed;
+          ctx.fillStyle = rays;
           ctx.fill();
-          ctx.strokeStyle = (p % 13 === 0 && rx.high > 0.25) ? C.signal : C.hairlineStrong;
+          ctx.strokeStyle = p % 2 === 0 ? C.signal : '#ffcf7c99';
           ctx.lineWidth = G.bwThin;
           ctx.stroke();
           ctx.restore();
@@ -1772,12 +1797,12 @@ ffmpeg -y \\
           const s = SUNFLOWER_SEEDS[i];
           const is13 = i % 13 === 0;
           const is8 = i % 8 === 0;
-          const sz = s.size * 0.62 * (is13 ? (1 + rx.high * 0.45) : 1);
+          const sz = s.size * 0.94 * (is13 ? (1 + rx.high * 0.45) : 1);
           ctx.beginPath();
           ctx.arc(s.x * 0.87 * bloom, s.y * 0.87 * bloom, sz, 0, Math.PI * 2);
           if (lt > 2.3 && is13) ctx.fillStyle = C.signal;
           else if (lt > 2.9 && is8) ctx.fillStyle = C.fg;
-          else ctx.fillStyle = C.muted;
+          else ctx.fillStyle = i % 5 === 0 ? '#80d3bf' : i % 3 === 0 ? '#ffd18e' : '#da854b';
           ctx.fill();
         }
 
@@ -3693,7 +3718,7 @@ ffmpeg -y \\
     /**
      * Pure frame render entry point: consumes ONLY timelineT + audioState.
      */
-    render(timelineT, audioState) {
+    render(timelineT, audioState, poster = false) {
       const { ctx, offCtx, W, H } = this;
 
       // Exact *= 0.88 exponential decay for beat hit & high-frequency accent
@@ -3704,7 +3729,8 @@ ffmpeg -y \\
         sub: clamp(audioState.subBass || 0, 0, 1),
         mid: clamp(audioState.mids || 0, 0, 1),
         high: this.highDecay,
-        beat: this.beatDecay
+        beat: this.beatDecay,
+        poster
       };
 
       const clip = getClipAt(timelineT);
@@ -3713,7 +3739,7 @@ ffmpeg -y \\
 
       this.renderers[idx](ctx, timelineT, rx);
 
-      if (clip.transition === 'fade_in' && localT < clip.transDur) {
+      if (!poster && clip.transition === 'fade_in' && localT < clip.transDur) {
         ctx.save();
         ctx.globalAlpha = 1 - easeOutCubic(localT / clip.transDur);
         ctx.fillStyle = TOKENS.colors.chassis;
@@ -3744,7 +3770,7 @@ ffmpeg -y \\
 
   const deck = {
     t: 0,
-    playing: true,
+    playing: false,
     speed: 1.0,
     captionsOn: true,
     scrubbing: false,
@@ -3759,7 +3785,6 @@ ffmpeg -y \\
 
   // DOM Elements
   const elHdrAct = document.getElementById('hdrAct');
-  const elHdrClip = document.getElementById('hdrClip');
   const elHdrClock = document.getElementById('hdrClock');
   const elLedFft = document.getElementById('ledFft');
   const elLedBeatTop = document.getElementById('ledBeatTop');
@@ -3776,6 +3801,7 @@ ffmpeg -y \\
   const elScrubTicks = document.getElementById('scrubTicks');
 
   const btnPlay = document.getElementById('btnPlay');
+  const startFilm = document.getElementById('startFilm');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnReset = document.getElementById('btnReset');
@@ -3817,7 +3843,23 @@ ffmpeg -y \\
   // Populate Hairline Reference Tables
   const shotsTbody = document.querySelector('#shotsTable tbody');
   const shotRows = new Map();
+  const sceneButtons = new Map();
+  const sceneNames = [
+    'The golden ratio', 'Origins of symbols', 'Pascal’s triangle', 'Seven bridges',
+    'Card permutations', 'The passcode riddle', 'Logic gates', 'Matrix transformations',
+    'Loops and branches', 'Primes and RSA', 'Finale'
+  ];
   CLIPS.forEach(c => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = `<span>${String(c.num).padStart(2, '0')}</span>
+      <strong>${sceneNames[c.num-1]}</strong><time>${fmtMMSS(c.start)}</time>`;
+    button.addEventListener('click', () => {
+      seekTimeline(c.start + 0.02, true);
+      if (matchMedia('(max-width: 900px)').matches) viewportBay.scrollIntoView({ block: 'start' });
+    });
+    document.getElementById('scenes').appendChild(button);
+    sceneButtons.set(c.id, button);
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="td-code mono-label">${c.id}</td>
@@ -3875,9 +3917,14 @@ ffmpeg -y \\
   const drawerBody = document.getElementById('drawerBody');
   const btnCollapse = document.getElementById('btnCollapseDrawer');
   drawerTabs.forEach(btn => {
+    btn.setAttribute('aria-selected', btn.dataset.active);
+    btn.setAttribute('aria-controls', 'panel-' + btn.dataset.tab);
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
-      drawerTabs.forEach(b => { b.dataset.active = String(b.dataset.tab === target); });
+      drawerTabs.forEach(b => {
+        b.dataset.active = String(b.dataset.tab === target);
+        b.setAttribute('aria-selected', b.dataset.active);
+      });
       ['shots', 'script', 'credits', 'pipeline'].forEach(p => {
         document.getElementById(`panel-${p}`).dataset.active = String(p === target);
       });
@@ -3891,7 +3938,7 @@ ffmpeg -y \\
     btnCollapse.textContent = hidden ? 'HIDE' : 'SHOW';
   });
 
-  // Mobile UX: start reference drawer collapsed on narrow viewports so player + FFT fit cleanly
+  // Start with the reference drawer collapsed on narrow screens.
   if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
     drawerBody.style.display = 'none';
     btnCollapse.textContent = 'SHOW';
@@ -3900,28 +3947,90 @@ ffmpeg -y \\
     btnExport.style.display = 'none';
   }
 
-  // Audio Ingestion Handlers (.mp3 / .wav)
-  async function ingestAudioFile(file) {
-    if (!file) return;
+  const patchSelect = document.getElementById('patch');
+  const hint = document.getElementById('track-hint');
+  const localOption = patchSelect.querySelector('[value="local"]');
+  let requestId = 0;
+
+  async function startAudio() {
+    const id = requestId;
     try {
-      const info = await audioEngine.loadFile(file);
-      dropzone.dataset.loaded = 'true';
-      dropTitle.textContent = info.name.toUpperCase();
-      dropSub.textContent = `FFT 2048 READY // ${fmtTimecode(info.duration)} // ${info.sampleRate || 48000} HZ`;
-      dropAction.textContent = 'REPLACE';
-      elLedFft.dataset.on = 'true';
-      deck.t = 0;
-      deck.playing = true;
-      audioEngine.setPlaybackRate(deck.speed);
       await audioEngine.play();
+    } catch {
+      if (id !== requestId || !deck.playing) return;
+      deck.playing = false;
+      hint.textContent = 'Press play to enable sound.';
       updateButtonStates();
-    } catch (_) {
-      dropSub.textContent = 'ERROR DECODING AUDIO FILE — USE VALID .MP3 OR .WAV';
     }
   }
 
+  // Invalidate older renders if a new patch or local file is selected.
+  async function setTrack(patch, upload) {
+    const id = ++requestId;
+    audioEngine.clear();
+    deck.lastPaint = -1;
+    elLedFft.dataset.on = 'false';
+    dropzone.dataset.loaded = 'false';
+    dropTitle.textContent = 'Use your own music';
+    dropSub.textContent = 'Drop an MP3 or WAV here';
+    dropAction.textContent = 'Browse';
+    if (!patch && !upload) {
+      hint.textContent = 'Choose a sound from the lab or load your own music.';
+      return;
+    }
+    hint.textContent = 'Preparing sound…';
+    try {
+      const file = upload || await renderSound(patch);
+      if (id !== requestId) return;
+      const info = await audioEngine.loadFile(file, Boolean(patch));
+      if (id !== requestId) return;
+      if (upload) {
+        dropzone.dataset.loaded = 'true';
+        dropTitle.textContent = info.name;
+        dropSub.textContent = fmtMMSS(info.duration) + ' · ' + info.sampleRate + ' Hz';
+        dropAction.textContent = 'Replace';
+        deck.t = 0;
+        deck.playing = true;
+        deck.lastMs = performance.now();
+      }
+      elLedFft.dataset.on = 'true';
+      audioEngine.setPlaybackRate(deck.speed);
+      audioEngine.seek(deck.t);
+      hint.textContent = patch ? 'The animation reacts to this Sound Lab loop.' : 'Playing your local audio file.';
+      if (deck.playing) startAudio();
+      updateButtonStates();
+    } catch {
+      if (id !== requestId) return;
+      patchSelect.value = '';
+      hint.textContent = 'Couldn’t load that sound. Choose another patch or audio file.';
+    }
+  }
+
+  function ingestAudioFile(file) {
+    localOption.textContent = file.name;
+    patchSelect.value = 'local';
+    setTrack(null, file);
+  }
+
+  for (const patch of patches) {
+    patchSelect.add(new Option(patch.name + ' · ' + patch.bpm + ' BPM', patch.id));
+  }
+  patchSelect.value = initial.id;
+  patchSelect.addEventListener('change', () => {
+    const patch = patches.find(item => item.id === patchSelect.value);
+    if (patch) selectPatch(patch);
+    setTrack(patch);
+  });
+  setTrack(initial);
+  window.addEventListener('pagehide', () => {
+    audioEngine.pause();
+    deck.playing = false;
+    updateButtonStates();
+  });
+
   fileInput.addEventListener('change', e => {
-    if (e.target.files && e.target.files[0]) ingestAudioFile(e.target.files[0]);
+    if (e.target.files?.[0]) ingestAudioFile(e.target.files[0]);
+    e.target.value = "";
   });
   dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.dataset.drag = 'true'; });
   dropzone.addEventListener('dragleave', () => { dropzone.dataset.drag = 'false'; });
@@ -3932,33 +4041,25 @@ ffmpeg -y \\
     if (file) ingestAudioFile(file);
   });
 
-  function effectiveDuration() {
-    if (audioEngine.isLoaded && audioEngine._duration > 0) {
-      return Math.max(TOKENS.canvas.totalDuration, audioEngine._duration);
-    }
-    return TOKENS.canvas.totalDuration;
-  }
-
-  function mapToExplainerTime(rawSec) {
-    // Map loaded track smoothly onto 0..180s timeline (clamped at 180s)
-    return clamp(rawSec, 0, TOKENS.canvas.totalDuration);
-  }
-
   function updateButtonStates() {
+    startFilm.hidden = deck.playing || deck.t !== 0;
     btnPlay.textContent = deck.playing ? 'PAUSE' : (deck.t >= TOKENS.canvas.totalDuration - 0.05 ? 'REPLAY' : 'PLAY');
-    btnCC.textContent = deck.captionsOn ? 'CC:ON' : 'CC:OFF';
+    btnCC.textContent = 'CC';
+    btnCC.setAttribute('aria-pressed', String(deck.captionsOn));
+    if (deck.recording) renderer.burnCaptions = deck.captionsOn;
+    elFsCaption.dataset.visible = String(Boolean(document.fullscreenElement) && deck.captionsOn);
     btnCC.dataset.active = String(deck.captionsOn);
     elCaptionRow.style.display = deck.captionsOn ? 'flex' : 'none';
   }
 
-  async function togglePlay() {
+  function togglePlay() {
     if (deck.t >= TOKENS.canvas.totalDuration - 0.05) {
       deck.t = 0;
       if (audioEngine.isLoaded) audioEngine.seek(0);
     }
     deck.playing = !deck.playing;
     if (audioEngine.isLoaded) {
-      if (deck.playing) await audioEngine.play();
+      if (deck.playing) startAudio();
       else audioEngine.pause();
     }
     deck.lastMs = performance.now();
@@ -3971,7 +4072,7 @@ ffmpeg -y \\
       audioEngine.seek(deck.t);
       if (autoPlay && !deck.playing) {
         deck.playing = true;
-        audioEngine.play();
+        startAudio();
       }
     } else if (autoPlay && !deck.playing) {
       deck.playing = true;
@@ -3987,6 +4088,10 @@ ffmpeg -y \\
   }
 
   btnPlay.addEventListener('click', togglePlay);
+  startFilm.addEventListener('click', () => {
+    btnPlay.focus({ preventScroll: true });
+    togglePlay();
+  });
   canvasEl.addEventListener('click', togglePlay);
   canvasEl.addEventListener('dblclick', toggleFullscreen);
   btnPrev.addEventListener('click', () => stepClip(-1));
@@ -4024,6 +4129,14 @@ ffmpeg -y \\
   elScrubRail.addEventListener('pointerup', e => {
     deck.scrubbing = false;
     elScrubRail.releasePointerCapture?.(e.pointerId);
+  });
+
+  elScrubRail.addEventListener('pointercancel', () => { deck.scrubbing = false; });
+  elScrubRail.addEventListener('keydown', event => {
+    const time = { ArrowRight: deck.t + 5, ArrowLeft: deck.t - 5, Home: 0, End: TOKENS.canvas.totalDuration }[event.key];
+    if (typeof time !== 'number') return;
+    event.preventDefault();
+    seekTimeline(time);
   });
 
   // WebM Export (Canvas + Loaded Real Audio Stream)
@@ -4070,7 +4183,9 @@ ffmpeg -y \\
 
   // Keyboard Shortcuts
   window.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.code === 'Space' && e.target.closest?.('button, a')) return;
     if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
     else if (e.code === 'ArrowRight') { e.preventDefault(); stepClip(1); }
     else if (e.code === 'ArrowLeft') { e.preventDefault(); stepClip(-1); }
@@ -4079,6 +4194,7 @@ ffmpeg -y \\
   });
 
   function syncTelemetryUI(t, audioState) {
+    if (startFilm.hidden !== (deck.playing || t !== 0)) startFilm.hidden = deck.playing || t !== 0;
     const clip = getClipAt(t);
     const act = getActAt(t);
     const cue = getCueAt(t);
@@ -4108,9 +4224,9 @@ ffmpeg -y \\
 
     if (clip.id !== deck.lastClipId) {
       deck.lastClipId = clip.id;
-      elHdrAct.textContent = act.label;
-      elHdrClip.textContent = `${clip.id.toUpperCase()} [${fmtMMSS(clip.start)}–${fmtMMSS(clip.end)}]`;
-      elClipLabel.textContent = `${String(clip.num).padStart(2, '0')} // ${clip.title}`;
+      elHdrAct.textContent = act.label.replace(' // ', '  ·  ');
+      elClipLabel.textContent = `${String(clip.num).padStart(2, '0')} · ${sceneNames[clip.num - 1]}`;
+      sceneButtons.forEach((button, id) => button.setAttribute('aria-current', String(id === clip.id)));
       shotRows.forEach((tr, id) => { tr.dataset.active = String(id === clip.id); });
     }
 
@@ -4118,14 +4234,14 @@ ffmpeg -y \\
     if (cueId !== deck.lastCueId) {
       deck.lastCueId = cueId;
       if (cue) {
-        elCaptionCueId.textContent = `VO [${fmtMMSS(cue.start)}]`;
+        elCaptionCueId.textContent = fmtMMSS(cue.start);
         elCaptionCopy.textContent = cue.text;
         elFsCaption.textContent = cue.text;
       } else {
-        elCaptionCueId.textContent = 'BEAT';
+        elCaptionCueId.textContent = t > 173.8 ? 'Finale' : 'Intro';
         elCaptionCopy.textContent = t > 173.8
           ? '“Math: Not just solving for x, but figuring out why.”'
-          : 'THE HIDDEN CODE // FROM SUNFLOWERS TO SECRET KEYS';
+          : 'Follow a pattern from the seeds of a sunflower to the symbols on your keyboard.';
         elFsCaption.textContent = '';
       }
       cueRows.forEach((tr, id) => { tr.dataset.active = String(id === cueId); });
@@ -4157,37 +4273,39 @@ ffmpeg -y \\
    * 7. MAIN ANIMATION LOOP (PURE DISPATCH: AUDIO ENGINE -> MOTION RENDERER)
    * ========================================================================= */
   function frame(now) {
-    const dt = Math.min(0.1, (now - deck.lastMs) / 1000);
+    const dt = clamp((now - deck.lastMs) / 1000, 0, 0.1);
     deck.lastMs = now;
 
     const audioState = audioEngine.getFrameState(now);
 
-    if (audioEngine.isLoaded && !deck.scrubbing) {
-      deck.t = mapToExplainerTime(audioState.currentTime);
-      if (deck.t >= TOKENS.canvas.totalDuration && deck.playing) {
+    // The film owns the timeline. Short loops wrap underneath all eleven scenes.
+    if (deck.playing && !deck.scrubbing) {
+      const useTrackTime = audioEngine.isLoaded && !audioEngine.looping && audioState.isPlaying;
+      deck.t = useTrackTime ? audioState.currentTime : deck.t + dt * deck.speed;
+      if (deck.t >= TOKENS.canvas.totalDuration) {
+        deck.t = TOKENS.canvas.totalDuration;
         deck.playing = false;
         audioEngine.pause();
         if (deck.recording && deck.recorder) deck.recorder.stop();
         updateButtonStates();
       }
-    } else if (deck.playing && !deck.scrubbing) {
-      deck.t += dt * deck.speed;
-      if (deck.t >= TOKENS.canvas.totalDuration) {
-        deck.t = TOKENS.canvas.totalDuration;
-        deck.playing = false;
-        if (deck.recording && deck.recorder) deck.recorder.stop();
-        updateButtonStates();
-      }
     }
 
-    renderer.render(deck.t, audioState);
+    if (!deck.playing && !deck.recording && deck.t === deck.lastPaint && !audioState.isPlaying &&
+        audioState.subBass + audioState.mids + audioState.highs < 0.002 && !deck.beatLedDecay) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    deck.lastPaint = deck.t;
+    renderer.render(deck.t, audioState, !deck.playing && deck.t === 0);
     syncTelemetryUI(deck.t, audioState);
     requestAnimationFrame(frame);
   }
 
   updateButtonStates();
   const initState = audioEngine.getFrameState(performance.now());
-  renderer.render(0, initState);
+  renderer.render(0, initState, true);
+  document.fonts.ready.then(() => { deck.lastPaint = -1; });
   syncTelemetryUI(0, initState);
   requestAnimationFrame(frame);
 })();

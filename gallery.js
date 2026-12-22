@@ -1,4 +1,4 @@
-// xMella gallery. Motion direction credits are linked in the footer.
+// xMella gallery. Menu motion and night lighting inspired by React Bits’ Bubble Menu and Light Pillar.
 const root = document.documentElement,
   q = (s) => document.querySelector(s)
 const main = q("main"),
@@ -15,61 +15,6 @@ const cards = Array.from(nav.querySelectorAll(".card")),
   pillar = q("#pillar")
 const reduce = matchMedia("(prefers-reduced-motion:reduce)"),
   phone = matchMedia("(max-width:900px)")
-const many = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join("")
-const polar = (a, r) => [70 + Math.cos(a) * r, 70 + Math.sin(a) * r].map((x) => x.toFixed(1)).join(" ")
-
-// Math Visualizer phyllotaxis seeds
-const seedsEl = q(".seeds")
-if (seedsEl) {
-  seedsEl.innerHTML = many(328, (i) => {
-    const [x, y] = polar(i * 2.39996, 3.6 * Math.sqrt(i)).split(" ")
-    return `<circle cx="${x}" cy="${y}" r="${(1.85 - i / 395).toFixed(2)}" fill="hsl(${42 + i * 0.42} 100% ${78 - i * 0.05}%)"/>`
-  })
-}
-
-// Tito Mella marine compass rose
-const marineEl = q(".marine")
-if (marineEl) {
-  marineEl.innerHTML =
-    `<g stroke="#97ffe3" stroke-width=".55" opacity=".79">${many(6, (i) => `<circle cx="70" cy="70" r="${34 + i * i * 0.8}"/>`)}${many(48, (i) => `<path d="M${polar((i * Math.PI) / 24, 38)}L${polar((i * Math.PI) / 24, i % 4 ? 41 : 48)}"/>`)}</g><g transform="rotate(21 70 70)">${many(8, (i) => `<g transform="rotate(${i * 45} 70 70)"><path fill="#ffe2a5" d="M70 70 63 65 70 ${i % 2 ? 44 : 14}Z"/><path fill="#afa779" d="M70 70 77 65 70 ${i % 2 ? 44 : 14}Z"/></g>`)}</g><circle cx="70" cy="70" r="6" fill="#143e47" stroke="#ffe6a6"/>`
-}
-
-// Sound of Discrete Math procedural torus-wave + K6 lattice + wake bars
-const latticeEl = q(".lattice")
-if (latticeEl) {
-  const k6 = Array.from({ length: 6 }, (_, i) => {
-    const a = (Math.PI * 2 * i) / 6 - Math.PI / 6
-    return [122 + Math.cos(a) * 34, 66 + Math.sin(a) * 34]
-  })
-  let edges = ""
-  for (let i = 0; i < 6; i++) {
-    for (let j = i + 1; j < 6; j++) {
-      edges += `<line x1="${k6[i][0].toFixed(1)}" y1="${k6[i][1].toFixed(1)}" x2="${k6[j][0].toFixed(1)}" y2="${k6[j][1].toFixed(1)}"/>`
-    }
-  }
-  const rings = many(7, (i) => {
-    const rx = 20 + i * 7.5
-    const ry = 42 - i * 2.5
-    return `<ellipse cx="122" cy="66" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${i * 18 - 24} 122 66)" stroke="${i % 2 ? "#4cc9f0" : "#ff7a45"}" stroke-width=".9" opacity="${(0.42 - i * 0.04).toFixed(2)}"/>`
-  })
-  const bars = many(16, (i) => {
-    const x = 68 + i * 6.2
-    const h = 10 + Math.sin(i * 0.65) * 10 + (i === 9 ? 16 : i === 8 || i === 10 ? 11 : 0)
-    const y = 114 - h * 0.5
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="3" height="${h.toFixed(1)}" rx="1.5" fill="${i < 10 ? "#ff8656" : "#4cc9f0"}" opacity="${i < 10 ? "0.9" : "0.45"}"/>`
-  })
-  const nodes = k6
-    .map(
-      ([x, y], i) =>
-        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 3.2 : 2.5}" fill="${i % 2 ? "#ffd8c2" : "#4cc9f0"}"/>`,
-    )
-    .join("")
-  latticeEl.innerHTML =
-    `<g fill="none">${rings}</g>` +
-    `<g stroke="#ff9c6e" stroke-width=".85" opacity=".46">${edges}</g>` +
-    `<g>${nodes}</g>` +
-    `<g>${bars}</g>`
-}
 
 let anim = [],
   open = true,
@@ -104,10 +49,8 @@ function setDominicanView(show, focusTarget = true) {
     primaryGrid.hidden = show
     dominicanGrid.hidden = !show
     openDominicanBtn?.setAttribute("aria-expanded", String(show))
-    if (open) {
-      animateStage(show ? dominicanGrid : primaryGrid, false)
-    }
     if (focusTarget) {
+      if (open) animateStage(show ? dominicanGrid : primaryGrid)
       if (show) closeDominicanBtn?.focus()
       else openDominicanBtn?.focus()
     }
@@ -127,10 +70,7 @@ function menu(show, initial = false) {
 
 menu(true, true)
 projects.addEventListener("click", () => {
-  if (open && inDominican) {
-    setDominicanView(false, false)
-    return
-  }
+  if (open && inDominican) setDominicanView(false, false)
   menu(!open)
 })
 openDominicanBtn?.addEventListener("click", () => setDominicanView(true, true))
