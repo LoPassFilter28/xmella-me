@@ -331,7 +331,8 @@ nav {
   box-shadow:
     0 7px 16px -3px var(--shadow),
     0 1px 2px #1109162e;
-  transform: rotate(var(--tilt));
+  --card-angle: var(--tilt);
+  transform: rotate(var(--card-angle));
   transition:
     transform 0.45s var(--ease),
     box-shadow 0.45s;
@@ -408,30 +409,26 @@ nav {
   background-position: 25% 50%;
 }
 
-/* The original vector emblem stays sharp independently of the fabric texture. */
+/* Original flag artwork, kept upright inside the tilted pill. */
 .dominican {
-  background: #071d42;
+  background: radial-gradient(ellipse at 50% 37%, #fffef9 10%, #fffaf0 46%, #e3d9c8 100%);
+  box-shadow: 0 7px 16px -3px var(--shadow), inset 0 0 0 1px #b5966050;
 }
 .dominican .art {
-  background:
-    linear-gradient(95deg, #05132bf5 1%, #061535bd 27%, #08173100 54%),
-    url("./assets/silk.webp") center / 100% 100%;
+  display: grid;
+  place-items: center;
 }
 .dominican .art img {
   position: absolute;
-  left: 67%;
-  top: 50%;
-  width: 34%;
-  height: 78%;
-  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
   object-fit: contain;
-  filter: drop-shadow(0 1px 1px #fffbdbcc) drop-shadow(0 3px 4px #25081553);
+  transform: rotate(calc(-1 * var(--card-angle)));
+  transition: transform .4s var(--ease);
+  filter: drop-shadow(0 2px 2px #4c24162b);
 }
-.monogram {
-  font: 500 10.4cqi / 1 Cormorant, Georgia, serif;
-  color: #fff9ec;
-  letter-spacing: -0.065em;
-  text-shadow: 0 2px 10px #00132ba6;
+@media (prefers-reduced-motion: reduce) {
+  .dominican .art img { transform: none; }
 }
 .press {
   background: #371316;
@@ -526,6 +523,7 @@ nav {
   filter: drop-shadow(0 1px 5px #05181199);
 }
 @media (hover: hover) and (pointer: fine) {
+  .dominican:is(:hover, :focus-visible) img { transform: none; }
   .card:hover,
   .card:focus-visible {
     z-index: 1;
@@ -736,7 +734,7 @@ nav {
   }
   .card {
     height: clamp(58px, calc((100svh - 120px) / 3.5), 92px);
-    transform: rotate(calc(var(--tilt) * 0.55));
+    --card-angle: calc(var(--tilt) * 0.55);
   }
   main {
     padding-bottom: env(safe-area-inset-bottom);

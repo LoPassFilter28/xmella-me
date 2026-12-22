@@ -691,3 +691,4 @@ export async function renderSound(patch) {
   const { blob } = await pt.renderPatch(patch)
   return new File([blob], patch.name + ".wav", {type: "audio/wav"})
 }
+export { kl as chapters, Ae as React, n8 as ReactDOM }
