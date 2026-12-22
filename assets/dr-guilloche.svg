@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#95561e"/>
+      <stop offset=".35" stop-color="#d8a74f"/>
+      <stop offset=".63" stop-color="#ae7225"/>
+      <stop offset=".84" stop-color="#ebc886"/>
+      <stop offset="1" stop-color="#ad6e23"/>
+    </linearGradient>
+    <!-- Twelve loops per quadrant, with a smaller rosette offset by half a loop. -->
+    <ellipse id="loop" cx="44" cy="0" rx="54" ry="19"/>
+    <g id="fan">
+      <use href="#loop"/>
+      <use href="#loop" transform="rotate(7.5)"/>
+      <use href="#loop" transform="rotate(15)"/>
+    </g>
+    <g id="quarter">
+      <use href="#fan"/>
+      <use href="#fan" transform="rotate(22.5)"/>
+      <use href="#fan" transform="rotate(45)"/>
+      <use href="#fan" transform="rotate(67.5)"/>
+    </g>
+    <g id="rosette">
+      <use href="#quarter"/>
+      <use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/>
+      <use href="#quarter" transform="rotate(270)"/>
+    </g>
+    <g id="engraving" stroke="url(#gold)" stroke-width=".68">
+      <use href="#rosette"/>
+      <use href="#rosette" transform="rotate(3.75) scale(.78)" opacity=".7"/>
+    </g>
+  </defs>
+  <g opacity=".72">
+    <use href="#engraving" transform="translate(-10 80) scale(1.16)"/>
+    <use href="#engraving" transform="translate(370 80) scale(-1.16 1.16)"/>
+  </g>
+</svg>

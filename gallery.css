@@ -409,26 +409,33 @@ nav {
   background-position: 25% 50%;
 }
 
-/* Original flag artwork, kept upright inside the tilted pill. */
 .dominican {
-  background: radial-gradient(ellipse at 50% 37%, #fffef9 10%, #fffaf0 46%, #e3d9c8 100%);
-  box-shadow: 0 7px 16px -3px var(--shadow), inset 0 0 0 1px #b5966050;
+  background:
+    radial-gradient(ellipse 34% 88% at center, #fffdf6 50%, transparent),
+    linear-gradient(168deg, #ffffff40 8%, transparent 45%, #5d2b0e20 91%),
+    url("./assets/dr-guilloche.svg") center / 100% 100% no-repeat,
+    linear-gradient(116deg, #dab989, #ffedc9 19%, #fffdf4 37%, #fff7ed 61%, #f9e5bf 80%, #bc905e);
+  box-shadow:
+    0 7px 16px -3px var(--shadow),
+    inset 0 0 0 1px #95652e72,
+    inset 0 0 14px #603e1624;
 }
-.dominican .art {
-  display: grid;
-  place-items: center;
+.dominican::before {
+  content: "";
+  position: absolute;
+  inset: clamp(2px, 0.55cqi, 5px);
+  border-radius: inherit;
+  box-shadow: 0 0 0 0.75px #b58a4db0, inset 0 1px 1px #fff7;
 }
+/* Keep the shield centered and let the card handle all rotation. */
 .dominican .art img {
   position: absolute;
+  inset: 0;
+  margin: auto;
   width: 90%;
   height: 90%;
   object-fit: contain;
-  transform: rotate(calc(-1 * var(--card-angle)));
-  transition: transform .4s var(--ease);
   filter: drop-shadow(0 2px 2px #4c24162b);
-}
-@media (prefers-reduced-motion: reduce) {
-  .dominican .art img { transform: none; }
 }
 .press {
   background: #371316;
@@ -523,7 +530,6 @@ nav {
   filter: drop-shadow(0 1px 5px #05181199);
 }
 @media (hover: hover) and (pointer: fine) {
-  .dominican:is(:hover, :focus-visible) img { transform: none; }
   .card:hover,
   .card:focus-visible {
     z-index: 1;
