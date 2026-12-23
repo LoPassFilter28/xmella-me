@@ -1,60 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0a" />
-    <meta
-      name="description"
-      content="Play the sounds of sets, graphs and logic. Shape a synth patch, then watch it animate the Discrete Math Visualizer."
-    />
-    <title>Discrete Math · Sound Lab | xMella.me</title>
-    <link rel="icon" href="../assets/index-mark.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://xmella.me/discrete/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Discrete Math · Sound Lab &amp; Visualizer" />
-    <meta
-      property="og:description"
-      content="32 procedural 48 kHz Web Audio patches and the 7-chapter Cardinality set mapped from Discrete Mathematics."
-    />
-    <meta property="og:url" content="https://xmella.me/discrete/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      try {
-        const p = JSON.parse(sessionStorage.getItem('xm-pixel-pass'));
-        if (
-          p &&
-          p.path === location.pathname &&
-          p.until > Date.now() &&
-          /^#[0-9a-f]{6}$/i.test(p.color) &&
-          !matchMedia('(prefers-reduced-motion:reduce)').matches
-        ) {
-          window.xmIncoming = p;
-          const s = document.createElement('style');
-          s.id = 'xm-cover';
-          s.textContent =
-            "html:after{content:'';position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:" +
-            p.color +
-            '}';
-          document.head.append(s);
-          const a = document.createElement('script');
-          a.src = '/project-pixels.js?v=studio-1';
-          a.onerror = () => s.remove();
-          document.head.append(a);
-          setTimeout(() => s.remove(), 2600);
-        }
-      } catch {}
-    </script>
-    <script type="module" crossorigin src="./studio.js?v=2"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-uyzWjquA.css">
-    <link rel="stylesheet" href="./studio.css?v=2" />
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d12">
+  <title>Sound Lab · Discrete Math | xMella.me</title>
+  <meta name="description" content="Explore seven chapters of Cardinality. Follow notes, graphs, rhythms and gates in the full mix.">
+  <link rel="canonical" href="https://xmella.me/discrete/">
+  <link rel="icon" href="../assets/index-mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/type-2.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/type-5.woff2" crossorigin>
+  <link rel="stylesheet" href="../math/lab.css">
+  <script type="module" src="../math/app.js"></script>
+</head>
+<body>
+  <div id="studio"><p>Discrete Math Sound Lab</p><noscript>Enable JavaScript for the interactive score.</noscript></div>
+</body>
 </html>

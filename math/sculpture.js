@@ -5,8 +5,8 @@ const tau = 2 * PI
 const curves = [
   t => [(sin(t) + 2*sin(2*t))*.346, (2*cos(2*t) - cos(t))*.346, -.51*sin(3*t)],
   t => {
-    const k = t / tau, r = .02 + k*.94
-    return [r*cos(5*t), r*sin(5*t), .8*(1-k) + .21*cos(2*t)]
+    const k = t / tau, r = .115 + k*.91
+    return [r*cos(4*t), r*sin(4*t), .5*(1-k) + .17*cos(2*t)]
   },
   (t,i) => {
     const angle = tau*(i%3)/3
@@ -33,7 +33,8 @@ const V = `
   precision highp float;
   attribute vec4 origin, target;
   attribute vec3 seed;
-  uniform float progress, clock, pixels, bass, treble, halo;
+  uniform float progress, clock, pixels, bass, treble, halo, exposure;
+  uniform float spectrum[96];
   uniform vec2 view, tilt;
   uniform vec3 fire, ice, pointer;
   varying vec3 colour;
@@ -43,11 +44,15 @@ const V = `
     float m = smoothstep(0., 1., progress);
     vec4 shape = mix(origin,target,m);
     vec3 p = shape.xyz;
+    // Distribute logarithmic FFT bands along the curve. Mirroring the
+    // coordinate keeps the spectrum continuous across the seam.
+    float band = spectrum[int(95. * abs(2. * seed.z - 1.))];
     // The glint circles each strand in eight beats at 120 BPM.
     float glint = pow(.5+.5*cos(6.283185*(seed.z-clock*.25)), 14.) * treble;
     float beat = .6+.4*sin(seed.z*8.+clock*2.7);
     float bend = sin(5.*p.y+clock*1.7+2.*p.z);
-    p *= 1.+bass*(.046+.028*bend) + .018*bend;
+    p *= 1.+bass*(.032+.021*bend) + .018*bend;
+    p.z += .065 * band;
     p.xy = turn(.09*sin(clock*.47)+.025*bass) * p.xy;
     p.xz = turn(tilt.x+.31*sin(clock*.38)) * p.xz;
     p.yz = turn(tilt.y+.22*cos(clock*.45)) * p.yz;
@@ -59,14 +64,14 @@ const V = `
     gl_Position = vec4(screen * view, 0., 1.);
     float pulse = .5+.5*cos(clock*3.1-seed.z*6.28318*4.+shape.w*1.7);
     float light = smoothstep(-1.05,.77,p.z);
-    float point = seed.y*perspective*(1.+.32*treble+.16*pulse+.54*glint);
+    float point = seed.y*perspective*(1.+.15*treble+.16*pulse+.38*glint);
     gl_PointSize = max(1.,point*pixels*(1.+halo*6.));
     float mixAmount = smoothstep(.51,.88,shape.w);
     colour = mix(fire,ice,mixAmount);
     colour = mix(colour,vec3(1.,.94,.81),.21*pow(pulse,7.)+.13*step(2.8,point)+.4*glint);
     colour = mix(colour, ice, .72 * touch);
     energy = seed.x*(.15+.98*light)*(.69+.38*beat+.35*pulse+treble*.38);
-    energy *= 1. + .7 * touch;
+    energy *= (1. + .7*touch + .45*band)*exposure/(1.+treble*.69);
     if(halo>.5) energy *= .027;
     else energy *= .86;
   }
@@ -145,7 +150,7 @@ function renderer(gl, count, seed) {
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE,gl.ONE)
   const uniforms={}
-  for(const name of ["fire","ice","pixels","bass","treble","progress","clock","view","tilt","halo","pointer"])
+  for(const name of ["fire","ice","pixels","bass","treble","progress","clock","view","tilt","halo","pointer","exposure","spectrum[0]"])
     uniforms[name]=gl.getUniformLocation(program,name)
   function attribute(name, dims) {
     const loc=gl.getAttribLocation(program,name), buffer=gl.createBuffer()
@@ -161,8 +166,8 @@ function renderer(gl, count, seed) {
   const from=attribute("origin",4), to=attribute("target",4)
   return {
     bind(a,b) { from(a); to(b) },
-    draw(w,h,t,x,y,bass,high,progress,palette,pointer){
-      const radius=Math.min(w*.34,h*.337)
+    draw(w,h,t,x,y,bass,high,progress,palette,pointer,index,spectrum){
+      const radius=Math.min(w*.34,h*.346)
       gl.viewport(0,0,w,h)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform3fv(uniforms.fire,rgb(palette[0]))
@@ -174,6 +179,8 @@ function renderer(gl, count, seed) {
       gl.uniform1f(uniforms.clock,t)
       gl.uniform1f(uniforms.bass,bass)
       gl.uniform1f(uniforms.treble,high)
+      gl.uniform1fv(uniforms["spectrum[0]"],spectrum)
+      gl.uniform1f(uniforms.exposure,[.93,.52,.79,.70,.86,.79,.87][index])
       gl.uniform1f(uniforms.pixels,Math.max(.36,radius/168))
       gl.uniform1f(uniforms.halo,0)
       gl.drawArrays(gl.POINTS,0,count)
@@ -191,7 +198,7 @@ function fallback(canvas,seed){
     bind(a,b){ points=b },
     draw(w,h,t,x,y,bass,high,progress,palette){
       ctx.clearRect(0,0,w,h)
-      const scale=Math.min(w,h)*.333*(1+.06*bass)
+      const scale=Math.min(w,h)*.35*(1+.06*bass)
       ctx.globalCompositeOperation="lighter"
       x+=.3*sin(t*.38)
       for(let i=0,j=0;i<points.length;i+=4,j+=3){
@@ -207,100 +214,27 @@ function fallback(canvas,seed){
   }
 }
 
-export function sculpture(canvas, getAudio, initialPalette) {
-  const options={alpha:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false}
-  const gl=canvas.getContext("webgl",options)
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)")
-  const lite=matchMedia("(max-width:760px)").matches || navigator.hardwareConcurrency<=4
-  const count=gl ? (lite ? 41000 : 83000) : 15840
+export function sculpture(canvas, lite, wake, force2D=false){
+  const gl=!force2D && canvas.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:true})
+  const count=gl ? (lite?41000:83000) : 15840
   const {seed,positions}=cloud(count)
-  let render=gl ? renderer(gl,count,seed) : fallback(canvas,seed)
-  let shape=0, palette=initialPalette, changed=-2000, last=0
-  let x=.09, y=-.08, aimX=x, aimY=y, moving=false, dragging, raf, live=true
-  const pointer = new Float32Array(3)
-  let touched=-1000
-  render.bind(positions(0),positions(0))
-  function tick(now) {
-    raf=0
-    if(!live || document.hidden)return
-    const f=reduced.matches ? 1 : Math.min(1,(now-changed)/870)
-    const [time,bass,treble]=getAudio()
-    const ease=reduced.matches ? 1 : .15
-    x+=(aimX-x)*ease; y+=(aimY-y)*ease
-    pointer[2]=reduced.matches?0:Math.max(0,1-(now-touched)/760)**2
-    render.draw(canvas.width,canvas.height,reduced.matches?0:time,x,y,reduced.matches?0:bass,reduced.matches?0:treble,f,palette,pointer)
-    last=now
-    if((moving&&!reduced.matches)||pointer[2]>0||f<1||Math.abs(x-aimX)+Math.abs(y-aimY)>.001)wake()
-  }
-  function wake() {
-    if(raf || !live)return
-    raf=requestAnimationFrame(now=>{
-      if(now-last < (lite?28:15)){ raf=0;wake() }
-      else tick(now)
-    })
-  }
-  function resize(){
-    const dpr=Math.min(devicePixelRatio || 1,lite ? 1.55 : 2,1500/Math.max(1,canvas.clientWidth,canvas.clientHeight))
-    canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr))
-    canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr))
-    wake()
-  }
-  new ResizeObserver(resize).observe(canvas)
-  // The field follows a visitor's hand, then settles without an idle render loop.
-  function interact(e){
-    if(!gl || reduced.matches)return
-    const bounds=canvas.getBoundingClientRect()
-    const radius=Math.min(bounds.width*.34,bounds.height*.337)
-    if(!radius)return
-    pointer[0]=(e.clientX-bounds.left-bounds.width/2)/radius
-    pointer[1]=(bounds.height/2-e.clientY+bounds.top)/radius
-    touched=performance.now()
-    wake()
-  }
-  canvas.addEventListener("pointerdown",e=>{
-    if(e.button!==0)return
-    interact(e)
-    dragging={x:e.clientX,y:e.clientY,a:aimX,b:aimY}
-    canvas.setPointerCapture(e.pointerId)
-  })
-  canvas.addEventListener("pointermove",e=>{
-    interact(e)
-    if(!dragging)return
-    aimX=dragging.a+(e.clientX-dragging.x)*.011
-    aimY=dragging.b+(e.clientY-dragging.y)*.011
-    wake()
-  })
-  canvas.addEventListener("lostpointercapture",()=>dragging=null)
-  const reset=()=>{ aimX=.09; aimY=-.08; wake() }
-  canvas.addEventListener("dblclick",reset)
-  canvas.addEventListener("keydown",e=>{
-    if(e.metaKey || e.altKey || e.ctrlKey)return
-    if(e.key==="Home")reset()
-    else if(e.key==="ArrowLeft")aimX-=.2
-    else if(e.key==="ArrowRight")aimX+=.2
-    else if(e.key==="ArrowUp")aimY-=.2
-    else if(e.key==="ArrowDown")aimY+=.2
-    else return
-    e.preventDefault()
-    e.stopPropagation()
-    wake()
-  })
+  let draw=gl ? renderer(gl,count,seed) : fallback(canvas,seed)
+  let shape=0, changed=-Infinity, live=true
+  draw.bind(positions(0),positions(0))
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();live=false})
   canvas.addEventListener("webglcontextrestored",()=>{
-    live=true;render=renderer(gl,count,seed);render.bind(positions(shape),positions(shape));wake()
+    draw=renderer(gl,count,seed)
+    draw.bind(positions(shape),positions(shape))
+    live=true; wake()
   })
-  reduced.addEventListener("change",wake)
-  document.addEventListener("visibilitychange",wake)
-  return {
-    update(index,colors,playing){
-      if(index!==shape){
-        render.bind(positions(shape),positions(index))
-        changed=performance.now()
-        shape=index
-      }
-      palette=colors
-      moving=playing
-      wake()
+  return ({now,index,palette,t,x,y,audio,pointer,still})=>{
+    if(!live)return false
+    if(shape!==index){
+      draw.bind(positions(shape),positions(index))
+      changed=now; shape=index
     }
+    const f=still?1:Math.min(1,(now-changed)/820)
+    draw.draw(canvas.width,canvas.height,t,x+.09,y-.08,audio.bass,audio.high,f,palette,pointer,index,audio.spectrum)
+    return f<1
   }
 }
