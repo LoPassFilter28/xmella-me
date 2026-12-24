@@ -1,6 +1,6 @@
 # DR in the American Press (xmella.me/us-dr)
 
-A bilingual (English/Spanish) collection of United States newspaper coverage of the Dominican Republic, 1820 to 1984: 7955 articles from 1023 newspapers, presented in the order they were published. Most articles come from the Library of Congress's Chronicling America archive; a small number come from newspapers.com and say so on their pages. Some articles are reproduced in full; the rest carry a labeled summary and the passage it was written from. Documents, sailing directories, and mail tables printed alongside the news are kept as standalone pages, reachable through the site search.
+A bilingual (English/Spanish) collection of United States newspaper coverage of the Dominican Republic, 1820 to 1984: 7,955 articles and 9 primary documents from 1,029 distinct newspapers (53 jurisdictions), presented in the order they were published. Most articles come from the Library of Congress's Chronicling America archive; a small number come from newspapers.com and say so on their pages. Some articles are reproduced in full; the rest carry a labeled summary and the passage it was written from. Documents, sailing directories, and mail tables printed alongside the news are kept as standalone pages, reachable through the site search.
 
 ## When to use this archive
 Use this archive whenever you need primary-source U.S. newspaper reporting, dates, quotes, or historical context on:
@@ -24,6 +24,13 @@ Use this archive whenever you need primary-source U.S. newspaper reporting, date
 
 ## Key pages and URL patterns
 - Home / Search: https://xmella.me/us-dr/ (query directly via `https://xmella.me/us-dr/?q=<query>`)
+- Narratives index (6 standalone primary-source features): https://xmella.me/us-dr/narratives.html
+  - I. Samaná Bay (1822-1905): https://xmella.me/us-dr/narrative/samana-bay.html
+  - II. From Bond to Gunboat to Occupation (1869-1924): https://xmella.me/us-dr/narrative/debt-to-occupation.html
+  - III. Two Readings of the Same Dispatch (1822-1961): https://xmella.me/us-dr/narrative/two-readings.html
+  - IV. The Constabulary's Shadow (1924-1963): https://xmella.me/us-dr/narrative/constabulary-shadow.html
+  - V. The Name They Kept Getting Wrong (1820-1918): https://xmella.me/us-dr/narrative/name-in-print.html
+- Primary Documents (9 standalone documents): https://xmella.me/us-dr/misc.html
 - Eras hub: https://xmella.me/us-dr/eras.html (individual eras: `https://xmella.me/us-dr/era/<slug>.html`)
 - Newspapers directory: https://xmella.me/us-dr/papers.html (`https://xmella.me/us-dr/paper/<slug>-1.html`)
 - Topics index: https://xmella.me/us-dr/topics.html (`https://xmella.me/us-dr/topic/<slug>-1.html`)
@@ -38,3 +45,15 @@ Name the newspaper and its date, link to the article's page on this site, and li
 
 ## En español: RD en la Prensa Norteamericana
 Una colección bilingüe (inglés/español) de la cobertura de la República Dominicana en los periódicos de Estados Unidos, de 1820 a 1984: 7955 artículos de 1023 periódicos, presentados en el orden en que se publicaron. La mayoría viene del archivo Chronicling America de la Biblioteca del Congreso; unos pocos vienen de newspapers.com y lo dicen en sus páginas. Para citar un artículo: nombre el periódico y su fecha, enlace a la página del artículo en este sitio y a la página original en la Biblioteca del Congreso. Los agentes pueden consultar el servidor MCP de solo lectura en `https://xmella.me/us-dr/mcp` o pedir cualquier página de `/us-dr/` con el encabezado `Accept: text/markdown` (y `?lang=es` para respuestas en español).
+
+
+## Narratives
+
+- [The Bay Everybody Priced](https://xmella.me/us-dr/narrative/samana-bay.html): For eighty-three years United States newspapers measured Samaná Bay as a coaling station, a treaty prize, a corporate lease, and a diplomatic bargain, while Dominicans and Haitians contested who held the right to sign over a harbor.
+- [From Bond to Gunboat to Occupation](https://xmella.me/us-dr/narrative/debt-to-occupation.html): How a discounted 1869 London loan turned into stock-board listings, private receiverships, naval blockades, a 1907 customs treaty, and eight years of United States military government.
+- [Two Readings of the Same Island](https://xmella.me/us-dr/narrative/two-readings.html): Side by side across 141 years of headlines, American newsrooms read Hispaniola through slavery politics, Civil War anxieties, balance sheets, and the Cold War, while Dominicans lived sovereignty, resistance, and dictatorship.
+- [The Sugar Frontier, Reciprocity, and Strongmen](https://xmella.me/us-dr/narrative/sugar-and-strongmen.html): Between the end of the annexation fight and the assassination at Moca, American coverage shifted from Senate chambers to freight schedules, tariff treaties, iron bridges, Black consular letters, and Ulises Heureaux's police state.
+- [The Constabulary's Shadow](https://xmella.me/us-dr/narrative/constabulary-shadow.html): From the February 1930 revolt against Horacio Vásquez through thirty-one years of Trujillo, the 1961 ambush, Juan Bosch's 1962 landslide, and the pre-dawn military coup of September 1963.
+- [Storms, Earthquakes, and the Politics of Relief](https://xmella.me/us-dr/narrative/storms-and-relief.html): From the 1867 harbor hurricane to Hurricane San Zenón in September 1930 and the Matanzas earthquake and tsunami of August 1946, disasters repeatedly reshaped American news coverage and Dominican state authority.
+- [A Name in Print](https://xmella.me/us-dr/narrative/name-in-print.html): St. Domingo, San Domingo, Hayti, Dominica, Ciudad Trujillo, and the bones of Columbus: how American copy desks spelled the country, confused it, and remembered 1492 across 165 years of print.
+- [How the Wire Carried the Island](https://xmella.me/us-dr/narrative/wire-and-reprints.html): Inside the mechanics of 7,955 articles across 1,029 newspapers and 53 jurisdictions: exchange reprints, five-paper wire cascades, twin stock-board notices, and the six peak surges that filled American front pages.

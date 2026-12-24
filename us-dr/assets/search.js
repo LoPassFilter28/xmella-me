@@ -87,11 +87,14 @@ const recURL=r=>rootURL+(r.m?`misc/${encodeURIComponent(r.i)}.html`:`articles/${
 /* Panel DOM: built once, mirroring the home panel's markup and ids. */
 const scope=document.createElement('div');
 scope.className='timeline';
-scope.innerHTML=`<section class="search-panel" id="search-panel" aria-labelledby="search-title" hidden><div class="section-top"><h2 id="search-title"></h2><button id="close-search" class="icon-button" type="button">×</button></div><p id="search-count" aria-live="polite"></p><div id="search-results"></div><button id="search-more" class="outline-button" type="button"></button></section>`;
+scope.innerHTML=`<div class="search-backdrop" id="search-backdrop" hidden></div><section class="search-panel" id="search-panel" aria-labelledby="search-title" hidden><div class="section-top"><h2 id="search-title"></h2><button id="close-search" class="icon-button" type="button">×</button></div><p id="search-count" aria-live="polite"></p><div id="search-results"></div><button id="search-more" class="outline-button" type="button"></button></section>`;
 document.body.appendChild(scope);
 const panel=$('#search-panel');
+const backdrop=$('#search-backdrop');
 function applyStrings(){
  $('#search-title').textContent=t('searchResults');
+ input.placeholder=lang==='en'?'Search':'Buscar';
+ input.setAttribute('aria-label',lang==='en'?'Search all records':'Buscar en todos los registros');
  const close=$('#close-search');close.setAttribute('aria-label',t('closeSearch'));
  $('#search-more').textContent=t('loadMore');
 }
@@ -101,7 +104,7 @@ function renderSearch(){
  const found=records.filter(r=>terms.every(s=>r.searchable.includes(s))).map(r=>({r,tier:(()=>{const yq=/^\d{4}$/.test(input.value.trim())?input.value.trim():null;return yq&&r.d.slice(0,4)===yq?-1:(terms.length>0&&terms.every(s=>r.paperSearch.includes(s)))?0:((terms.length>0&&terms.every(s=>r.headlineSearch.includes(s)))?1:2)})()})).sort((a,b)=>a.tier-b.tier||(a.tier===0&&b.tier===0&&a.r.n!==b.r.n?a.r.n.localeCompare(b.r.n):0)||b.r.d.localeCompare(a.r.d));
  $('#search-count').textContent=countText(found.length);
  const doors=(terms.length&&terms.some(s=>s.length>=4))?people.filter(p=>terms.every(s=>p.tokens.includes(s))).slice(0,4):[];
- const doorHtml=doors.map(p=>{const role=(lang==='es'?p.role_es:p.role_en)||'';const roleCut=role.length>120?role.slice(0,120).replace(/\s+\S*$/,'')+'…':role;return `<a class="search-result person-door" href="${rootURL}profiles.html#p-${p.slug}"><small>${t('profileLabel')}</small><strong>${esc(p.name)}${p.dates?` · ${esc(p.dates)}`:''}</strong><small>${esc(roleCut)}</small></a>`;}).join('');
+ const doorHtml=doors.map(p=>{const role=(lang==='es'?p.role_es:p.role_en)||'';const roleCut=role.length>120?role.slice(0,120).replace(/\s+\S*$/,'')+'…':role;return `<a class="search-result person-door" href="${rootURL}profile/${p.slug}.html"><small>${t('profileLabel')}</small><strong>${esc(p.name)}${p.dates?` · ${esc(p.dates)}`:''}</strong><small>${esc(roleCut)}</small></a>`;}).join('');
  $('#search-results').innerHTML=doorHtml+(found.length?found.slice(0,searchLimit).map(x=>{const r=x.r;const translated=lang==='es'&&r.x!==r.s;const headline=(lang==='es'&&r.g)?r.g:r.h;const sentence=firstSentence(translated?r.x:r.s).text;return `<a class="search-result article-result" href="${recURL(r)}"><h3 class="search-result-title" lang="${lang==='es'&&r.g?'es':'en'}">${esc(headline)}</h3><time class="search-result-date" datetime="${esc(r.d)}">${esc(date(r.d))}</time><p class="search-result-sentence" lang="${translated?'es':'en'}">${esc(sentence)}</p></a>`;}).join(''):(doors.length?'':`<p class="empty-message">${t('noResults')}</p>`));
  $('#search-more').hidden=found.length<=searchLimit;
 }
@@ -117,8 +120,9 @@ function ensureIndex(){
 /* Panel placement: same rule as the home placement fix (2026-11-13): the sheet opens below the bar, top set to the bar's bottom edge + 8px, height capped to the space under the bar. The interior bar is anchored, so nothing travels at any width. */
 const bar=document.querySelector('.topbar');
 function placePanel(){if(!bar||panel.hidden)return;const top=Math.max(0,Math.round(bar.getBoundingClientRect().bottom)+8);panel.style.top=top+'px';panel.style.maxHeight='calc(100dvh - '+(top+8)+'px)';}
-function openPanel(){if(panel.hidden){panel.hidden=false;}input.setAttribute('aria-expanded','true');placePanel();renderSearch();}
-function closePanel(){panel.hidden=true;input.setAttribute('aria-expanded','false');input.blur();}
+function openPanel(){if(panel.hidden){panel.hidden=false;}if(backdrop)backdrop.hidden=false;input.setAttribute('aria-expanded','true');placePanel();renderSearch();}
+function closePanel(){panel.hidden=true;if(backdrop)backdrop.hidden=true;input.setAttribute('aria-expanded','false');input.blur();}
+if(backdrop)backdrop.addEventListener('click',closePanel);
 input.setAttribute('aria-controls','search-panel');input.setAttribute('aria-expanded','false');
 new MutationObserver(()=>{const L=document.body.dataset.lang;if((L==='es'||L==='en')&&L!==lang){lang=L;applyStrings();renderSearch();}}).observe(document.body,{attributes:true,attributeFilter:['data-lang']});
 form.addEventListener('submit',e=>{e.preventDefault();ensureIndex();searchLimit=15;openPanel();if(e.agentInvoked&&typeof e.respondWith==='function'){const q=input.value.trim();e.respondWith(typeof window.__usdrAgentSearch==='function'?window.__usdrAgentSearch(q):ensureIndex().then(()=>({count:$('#search-count').textContent})));}});
@@ -126,8 +130,8 @@ input.addEventListener('input',()=>{ensureIndex();clearTimeout(searchTimer);sear
 input.addEventListener('focus',()=>{ensureIndex();if(input.value)openPanel();});
 $('#search-more').addEventListener('click',()=>{searchLimit+=20;renderSearch();placePanel();});
 $('#close-search').addEventListener('click',closePanel);
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();input.focus();}if(e.key==='Escape'&&!panel.hidden)closePanel();});
-document.addEventListener('click',e=>{if(!panel.hidden&&!e.target.closest('#search-panel')&&!e.target.closest('.search-wrap')){panel.hidden=true;input.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();input.focus();}if(e.key==='Escape'&&!panel.hidden)closePanel();if(!panel.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const items=[...panel.querySelectorAll('.search-result')];if(!items.length)return;const idx=items.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();items[Math.min(items.length-1,idx+1)].focus();}else if(e.key==='ArrowUp'){e.preventDefault();if(idx<=0)input.focus();else items[idx-1].focus();}}});
+document.addEventListener('click',e=>{if(!panel.hidden&&!e.target.closest('#search-panel')&&!e.target.closest('.search-wrap')){panel.hidden=true;if(backdrop)backdrop.hidden=true;input.setAttribute('aria-expanded','false');}});
 addEventListener('resize',placePanel);addEventListener('scroll',placePanel,{passive:true});
 if(window.visualViewport){visualViewport.addEventListener('resize',placePanel);visualViewport.addEventListener('scroll',placePanel);}
 applyStrings();

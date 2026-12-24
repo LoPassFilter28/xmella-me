@@ -59,7 +59,7 @@
       title: 'ChatRD',
       sub: 'Respuestas solo de los artículos de este archivo.',
       greet: 'Pregunta por un año, un tema o un periódico.',
-      placeholder: 'Pregunta por un año, un tema, un periódico...',
+      placeholder: 'Pregunta por un año, tema o diario...',
       send: 'Enviar',
       thinking: 'Buscando en el archivo...',
       error: 'Algo falló de mi lado. La cronología de esta página puede ayudarte, o inténtalo de nuevo en un momento.',
@@ -75,7 +75,7 @@
       title: 'ChatRD',
       sub: 'Answers only from this archive\'s articles.',
       greet: 'Ask about a year, a topic, or a newspaper.',
-      placeholder: 'Ask about a year, a topic, a newspaper...',
+      placeholder: 'Ask about a year, topic, or paper...',
       send: 'Send',
       thinking: 'Searching the archive...',
       error: 'Something went wrong on my end. The timeline on this page can still help, or try me again in a moment.',
@@ -167,7 +167,10 @@
   } catch (e) { visitor = 'anon'; }
   const track = (name) => { try { if (window.captureEvent) captureEvent(name, {}); else if (window.posthog) posthog.capture(name); } catch (e) {} };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmt = (s) => s.split(/\n\s*\n/).map((para) => '<p>' + esc(para)
+  const fmt = (s) => String(s || '')
+    .replace(/([.!?"»”)])((?:The |New-York |Evening |Daily |Chicago |Richmond |Alexandria |Washington |Morning |Weekly |Boston |Baltimore |San |Los |Detroit |Atlanta |Philadelphia )[A-Z])/g, '$1\n\n$2')
+    .replace(/([a-z])((?:The New York|New-York Tribune|Evening Star|Daily National|Chicago Tribune|Richmond Enquirer|Alexandria Gazette|Washington Sentinel|The Sun|Boston |Morning News|Saint Paul|Wheeling ))/g, '$1\n\n$2')
+    .split(/\n\s*\n/).map((para) => '<p>' + esc(para)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/^\s*[-*]\s+/gm, '• ')
     .replace(/\n/g, '<br>') + '</p>').join('');
@@ -276,10 +279,15 @@
           .map((e) => ({ role: e.k === 'user' ? 'user' : 'assistant', text: e.text }));
       }
     }
-    if (store.get(OKEY) === '1') {
+    const isNarrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    if (transcript.length) {
+      btn.classList.add('has-history');
+    }
+    if (store.get(OKEY) === '1' && !isNarrow) {
       panel.classList.add('open');
       panel.inert = false;
       btn.setAttribute('aria-expanded', 'true');
+      btn.classList.remove('has-history');
       if (!opened) {
         opened = true;
         addMsg('bot', S().greet);
@@ -294,6 +302,7 @@
     btn.setAttribute('aria-expanded', String(open));
     saveOpen(open);
     if (open) {
+      btn.classList.remove('has-history');
       if (!opened) {
         opened = true;
         addMsg('bot', S().greet);
@@ -462,7 +471,7 @@
   var base=s.src.replace(/chatrd\.js(?:\?.*)?$/,'');
   if(!base)return;
   var el=document.createElement('script');
-  el.src=base+'links.js?v=1';
+  el.src=base+'links.js?v=2';
   el.defer=true;
   document.head.appendChild(el);
 }catch(_){}})();
@@ -479,4 +488,130 @@
   el.src=base+'agent-tools.js?v=1';
   el.defer=true;
   document.head.appendChild(el);
+}catch(_){}})();
+
+/* Sitewide Chrome Harmonizer (2026-12-24):
+   Propagates consistent nav order + Narratives link, dual sun/moon theme icon
+   + dynamic aria-label/title, search '/' kbd hint, newspaper city/state
+   breadcrumb on /paper/* pages, and era essay link on /chapter/* pages
+   across all 10,000+ static leaf pages without rewriting them. */
+(function(){try{
+  var s=document.querySelector('script[src*="chatrd.js"]');
+  if(!s)return;
+  var base=s.src.replace(/chatrd\.js(?:\?.*)?$/,'');
+  var root=base.replace(/assets\/$/,'');
+  function pair(en,es){
+    var f=document.createDocumentFragment();
+    var a=document.createElement('span');a.className='l-en';a.lang='en';a.textContent=en;
+    var b=document.createElement('span');b.className='l-es';b.lang='es';b.textContent=es;
+    f.appendChild(a);f.appendChild(b);return f;
+  }
+
+  /* 1. Ensure nav.main includes Narratives and consistent order (Profiles before Glossary) */
+  var nav=document.querySelector('nav.main');
+  if(nav){
+    var hasNarr=!!nav.querySelector('a[href$="narratives.html"]');
+    if(!hasNarr){
+      var erasA=nav.querySelector('a[href$="eras.html"]');
+      var na=document.createElement('a');
+      na.href=root+'narratives.html';
+      na.appendChild(pair('Narratives','Narrativas'));
+      if(/\/narratives\.html$/.test(location.pathname))na.setAttribute('aria-current','page');
+      if(erasA&&erasA.nextSibling)nav.insertBefore(na,erasA.nextSibling);
+      else nav.insertBefore(na,nav.firstChild);
+    }
+    var profA=nav.querySelector('a[href$="profiles.html"]');
+    var glossA=nav.querySelector('a[href$="glossary.html"]');
+    if(profA&&glossA&&(glossA.compareDocumentPosition(profA)&Node.DOCUMENT_POSITION_FOLLOWING)){
+      nav.insertBefore(profA,glossA);
+    }
+  }
+
+  /* 2. Upgrade #btn-theme with sun+moon SVGs and dynamic accessible labels */
+  var themeBtn=document.getElementById('btn-theme');
+  if(themeBtn){
+    if(!themeBtn.querySelector('.i-sun')){
+      var sr=themeBtn.querySelector('.sr-only');
+      var srHtml=sr?sr.outerHTML:'<span class="sr-only"><span class="l-en">Dark mode</span><span class="l-es">Modo oscuro</span></span>';
+      themeBtn.innerHTML=
+        '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.5 8.5 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2Z"/></svg>'+
+        '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>'+
+        srHtml;
+    }
+    function syncThemeLabel(){
+      var dark=document.body.dataset.theme==='dark';
+      var en=dark?'Light mode':'Dark mode';
+      var es=dark?'Modo claro':'Modo oscuro';
+      themeBtn.setAttribute('data-en-aria-label',en);
+      themeBtn.setAttribute('data-es-aria-label',es);
+      themeBtn.setAttribute('data-en-title',en);
+      themeBtn.setAttribute('data-es-title',es);
+      var lbl=document.body.dataset.lang==='en'?en:es;
+      themeBtn.setAttribute('aria-label',lbl);
+      themeBtn.setAttribute('title',lbl);
+      themeBtn.setAttribute('aria-pressed',String(dark));
+    }
+    syncThemeLabel();
+    new MutationObserver(syncThemeLabel).observe(document.body,{attributes:true,attributeFilter:['data-theme','data-lang']});
+  }
+
+  /* 3. Ensure topbar search input has '/' shortcut hint and correct language placeholder */
+  var sw=document.querySelector('.topbar .search-wrap');
+  if(sw){
+    if(!sw.querySelector('.search-kbd')){
+      var kbd=document.createElement('kbd');
+      kbd.className='search-kbd';
+      kbd.setAttribute('aria-hidden','true');
+      kbd.textContent='/';
+      sw.appendChild(kbd);
+    }
+    var inp=sw.querySelector('input[type="search"], input[name="q"]');
+    if(inp){
+      function syncSearchLang(){
+        var isEn=document.body.dataset.lang==='en';
+        inp.placeholder=isEn?'Search':'Buscar';
+        inp.setAttribute('aria-label',isEn?'Search all records':'Buscar en todos los registros');
+      }
+      syncSearchLang();
+      new MutationObserver(syncSearchLang).observe(document.body,{attributes:true,attributeFilter:['data-lang']});
+    }
+  }
+
+  /* 4. On /paper/<slug>-N.html pages, add City + State/Jurisdiction link back to papers.html */
+  var pm=/\/paper\/([^\/]+)-\d+\.html$/.exec(location.pathname);
+  if(pm){
+    var pSlug=pm[1];
+    fetch(base+'paper-meta.json?v=1').then(function(r){return r.ok?r.json():null;}).then(function(data){
+      if(!data||!data.p||!data.s)return;
+      var hit=null;
+      for(var i=0;i<data.p.length;i++){if(data.p[i][0]===pSlug){hit=data.p[i];break;}}
+      if(!hit)return;
+      var st=data.s[hit[3]];
+      if(!st)return;
+      var bc=document.querySelector('main .meta');
+      if(!bc||bc.querySelector('.paper-loc-link'))return;
+      bc.appendChild(document.createTextNode(' \u00b7 '));
+      var loc=document.createElement('a');
+      loc.className='paper-loc-link';
+      loc.href=root+'papers.html#'+st[0];
+      loc.appendChild(pair(hit[2]+', '+st[1],hit[2]+', '+st[2]));
+      bc.appendChild(loc);
+    }).catch(function(){});
+  }
+
+  /* 5. On /chapter/<slug>-N.html pages, link directly to the full era essay (plain inline link) */
+  var cm=/\/chapter\/([^\/]+)-\d+\.html$/.exec(location.pathname);
+  if(cm){
+    var eSlug=cm[1];
+    var yr=document.querySelector('main .era-years');
+    if(yr&&!document.querySelector('.chapter-essay-door')){
+      var door=document.createElement('p');
+      door.className='chapter-essay-door';
+      var a=document.createElement('a');
+      a.href=root+'era/'+eSlug+'.html';
+      a.appendChild(pair('Read the full era essay \u2192','Leer el ensayo de la era \u2192'));
+      door.appendChild(a);
+      yr.parentNode.insertBefore(door,yr.nextSibling);
+    }
+  }
 }catch(_){}})();

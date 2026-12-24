@@ -6,11 +6,12 @@
    widget is ever dropped on a page without the site stylesheet.
    Adapted from the ChatFYI widget stylesheet (deployment-12 pattern):
    same geometry, same states, crd- prefix. */
+.crd-chat-btn.has-history::after{content:"";position:absolute;top:7px;right:9px;width:8px;height:8px;border-radius:999px;background:var(--accent,#B8602F);box-shadow:0 0 0 2px var(--surface,#FDF9EF)}
 .crd-chat-btn{position:fixed;right:16px;bottom:16px;z-index:1200;display:flex;align-items:center;gap:8px;
   padding:11px 16px;min-height:44px;border-radius:999px;border:1px solid var(--accent,#B8602F);cursor:pointer;
   background:var(--surface,#FDF9EF);color:var(--headline,#38220F);
   font-family:var(--font-b,"Manrope",ui-sans-serif,sans-serif);font-size:14px;font-weight:700;
-  box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color 180ms ease,transform 140ms ease}
 .crd-chat-btn:hover{border-color:var(--focus,#B8602F)}
 .crd-chat-btn svg{flex:none}
 .crd-chat-panel{position:fixed;right:16px;bottom:70px;z-index:1200;width:min(384px,calc(100vw - 24px));
@@ -36,7 +37,7 @@
 .crd-chat-chip:hover{border-color:var(--accent,#B8602F)}
 .crd-chat-chip small{color:var(--muted,#5C4632);font-weight:500}
 .crd-chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#D9C9A8)}
-.crd-chat-input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#D9C9A8);
+.crd-chat-input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#D9C9A8);
   background:var(--bg,#F7F1E3);color:var(--ink,#2A1C11);font:inherit;font-size:16px}
 .crd-chat-input:focus{outline:2px solid var(--focus,#B8602F);outline-offset:0}
 .crd-chat-send{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-weight:800;
@@ -48,8 +49,7 @@
 .crd-chat-close:active{color:var(--ink,#2A1C11)}
 @media (max-width:480px){.crd-chat-panel{right:8px;bottom:64px}.crd-chat-btn{right:12px;bottom:12px}}
 
-/* SITE POLISH BUILD (2026-11-07): reduced-motion guard (the chat
-   styles carried transitions with no guard). */
+/* SITE POLISH: reduced-motion guard */
 @media (prefers-reduced-motion: reduce){
-  
+  .crd-chat-btn,.crd-chat-chip,.crd-chat-send,.crd-chat-close{transition:none!important}
 }

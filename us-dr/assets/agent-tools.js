@@ -83,6 +83,7 @@
     if (nav) {
       const sectionMatchers = [
         ['eras.html', /\/us-dr\/(?:eras\.html|(?:era|chapter)\/)/],
+        ['narratives.html', /\/us-dr\/(?:narratives\.html|narrative\/)/],
         ['papers.html', /\/us-dr\/(?:papers\.html|paper\/)/],
         ['topics.html', /\/us-dr\/(?:topics\.html|topic\/)/],
         ['profiles.html', /\/us-dr\/(?:profiles\.html|profile\/)/],
@@ -694,6 +695,8 @@
           directories: {
             home: ROOT_URL,
             eras: ROOT_URL + 'eras.html',
+            narratives: ROOT_URL + 'narratives.html',
+            documents: ROOT_URL + 'misc.html',
             papers: ROOT_URL + 'papers.html',
             topics: ROOT_URL + 'topics.html',
             profiles: ROOT_URL + 'profiles.html',
